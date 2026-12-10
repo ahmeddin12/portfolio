@@ -58,3 +58,5 @@ All text lives in [`src/content/data.ts`](src/content/data.ts). Components only 
 - Design tokens (colours, fonts, widths) are CSS variables at the top of [`src/app/globals.css`](src/app/globals.css).
 - Photo: replace the placeholder at `public/images/ahmed.jpg` with your own (same filename). A 4:5 portrait of at least 800×1000px works best; it is cropped to fill the frame.
 - Skill and stack tags are shown as CLI flags automatically (`Next.js` → `--nextjs`); write the normal name in `data.ts`.
+- Experience: add or edit roles in `experience` (newest first). The commit hashes are generated from the company name and start date.
+- Projects: `featured: true` shows a large card with its `highlights`; the rest go in the "More projects" grid. Only the `links` you list are shown. `hasCaseStudy: true` adds a "Read case study →" link to `/projects/<slug>`.

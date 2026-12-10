@@ -8,7 +8,7 @@ import {
   Server,
   Wrench,
 } from "lucide-react";
-import { FlagTag } from "@/components/ui/flag-tag";
+import { FlagTagList } from "@/components/ui/flag-tag";
 import { Section } from "@/components/ui/section";
 import { skillGroups } from "@/content/data";
 
@@ -42,13 +42,7 @@ export function Skills() {
                 </span>
                 {group.title}
               </h3>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <li key={item} className="max-w-full">
-                    <FlagTag label={item} />
-                  </li>
-                ))}
-              </ul>
+              <FlagTagList labels={group.items} className="mt-5" />
             </li>
           );
         })}
