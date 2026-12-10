@@ -8,12 +8,13 @@ import { SocialLinks } from "@/components/ui/social-links";
 import { profile } from "@/content/data";
 import { cssVars } from "@/lib/utils";
 
-// Typing timeline (ms): wait, type the command, then reveal output line by line.
+// Typing timeline (ms). The name (h1) appears at OUTPUT_AT, ~360ms after
+// first paint, so it counts early for LCP. Lines then print every 40ms.
 const COMMAND = "whoami";
-const TYPE_DELAY = 350;
-const MS_PER_CHAR = 80;
-const OUTPUT_AT = TYPE_DELAY + COMMAND.length * MS_PER_CHAR + 150;
-const LINE_STAGGER = 90;
+const TYPE_DELAY = 80;
+const MS_PER_CHAR = 40;
+const OUTPUT_AT = TYPE_DELAY + COMMAND.length * MS_PER_CHAR + 40;
+const LINE_STAGGER = 40;
 
 const typedStyle = cssVars({
   "--chars": COMMAND.length,

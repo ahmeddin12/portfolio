@@ -141,7 +141,7 @@ export const skillGroups: SkillGroup[] = [
       "Nginx",
       "Turborepo",
       "AWS S3",
-      "VPS deployment and server management",
+      "VPS & server management",
       "cPanel",
       "Git",
       "GitHub",
