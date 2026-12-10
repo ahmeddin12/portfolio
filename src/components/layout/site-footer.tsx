@@ -6,7 +6,7 @@ import { profile } from "@/content/data";
 export function SiteFooter() {
   return (
     <footer className="border-t border-border">
-      <Container className="flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between">
+      <Container className="flex flex-col gap-8 py-10 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-2">
           <p className="font-mono text-sm text-muted">{profile.copyright}</p>
           <a
@@ -18,11 +18,11 @@ export function SiteFooter() {
           </a>
         </div>
 
-        <div className="flex items-center justify-between gap-6 md:justify-end">
+        <div className="flex items-center justify-between gap-6 lg:justify-end">
           <SocialLinks />
           <a
             href="#top"
-            className="group inline-flex items-center gap-2 rounded-md px-2 py-1 font-mono text-sm text-muted transition-colors hover:text-accent"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-md px-2 py-1 font-mono text-sm whitespace-nowrap text-muted transition-colors hover:text-accent"
           >
             <span>
               <span className="text-accent">$</span> cd ~

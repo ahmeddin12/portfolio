@@ -27,11 +27,12 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={cn("py-20 sm:py-28", className)}
+      className={cn("py-16 sm:py-24", className)}
     >
       <Container>
         <header className="mb-10 sm:mb-12">
-          <p className="mb-3 text-sm">
+          {/* The command is decoration; the h2 carries the meaning. */}
+          <p aria-hidden="true" className="mb-3 text-sm">
             <Prompt command={command} />
           </p>
           <h2 id={headingId} className="text-3xl text-text sm:text-4xl">

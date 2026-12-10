@@ -1,6 +1,22 @@
+import type { CSSProperties } from "react";
+
 /** Join class names, skipping falsy values. */
 export function cn(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
+}
+
+/** Typed inline style for CSS custom properties, e.g. `cssVars({ "--delay": "200ms" })`. */
+export function cssVars(vars: Record<`--${string}`, string | number>) {
+  return vars as CSSProperties;
+}
+
+/** Turn a skill name into a CLI flag: "Next.js" → "nextjs", "JWT & OAuth" → "jwt-oauth". */
+export function toFlag(label: string) {
+  return label
+    .toLowerCase()
+    .replace(/[.&]/g, "")
+    .replace(/[^a-z0-9+#]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 /** True for absolute http(s) URLs that should open in a new tab. */

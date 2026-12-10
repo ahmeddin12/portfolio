@@ -56,3 +56,5 @@ All text lives in [`src/content/data.ts`](src/content/data.ts). Components only 
 
 - Inline links in experience bullets and project highlights use markdown syntax: `Built [Beleqet Pay](https://beleqetpay.com), a payment rail`. They open in a new tab.
 - Design tokens (colours, fonts, widths) are CSS variables at the top of [`src/app/globals.css`](src/app/globals.css).
+- Photo: replace the placeholder at `public/images/ahmed.jpg` with your own (same filename). A 4:5 portrait of at least 800×1000px works best; it is cropped to fill the frame.
+- Skill and stack tags are shown as CLI flags automatically (`Next.js` → `--nextjs`); write the normal name in `data.ts`.

@@ -141,11 +141,77 @@
   }
 }
 
+@layer components {
+  /*
+   * Hero typing effect. Pure CSS so it starts on first paint with no JS.
+   * `--chars` is the command length; monospace makes 1ch = one character.
+   */
+  .typed {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+    width: calc(var(--chars) * 1ch);
+    animation: type var(--type-duration) steps(var(--chars), end)
+      var(--type-delay) both;
+  }
+
+  /* Output that appears once typing finishes; `--delay` staggers lines. */
+  .reveal {
+    animation: reveal 450ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0ms)
+      both;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.15em;
+    margin-left: 0.2em;
+    vertical-align: -0.2em;
+    background-color: var(--accent);
+    animation: blink 1.05s steps(1, end) infinite;
+  }
+
+  /* A cursor that disappears at `--off-at`, when the next prompt takes over. */
+  .cursor-handoff {
+    animation:
+      blink 1.05s steps(1, end) infinite,
+      cursor-off 1ms linear var(--off-at) forwards;
+  }
+}
+
+@keyframes type {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes cursor-off {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Reduced motion: every animation jumps straight to its end state. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
