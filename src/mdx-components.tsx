@@ -1,10 +1,22 @@
 import { ArrowUpRight } from "lucide-react";
 import type { MDXComponents } from "mdx/types";
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import {
+  type ComponentPropsWithoutRef,
+  isValidElement,
+  type ReactNode,
+} from "react";
 import { Diagram } from "@/components/mdx/diagram";
 import { Screenshot } from "@/components/mdx/screenshot";
 import { Todo } from "@/components/mdx/todo";
 import { isExternal } from "@/lib/utils";
+
+/** Text inside a fenced code block (`<pre><code>text</code></pre>`), minus the trailing newline. */
+function codeBlockText(children: ReactNode) {
+  const content = isValidElement<{ children?: ReactNode }>(children)
+    ? children.props.children
+    : children;
+  return typeof content === "string" ? content.replace(/\n$/, "") : content;
+}
 
 /** "Key features" → "key-features", so sections can be linked to. */
 function headingId(children: ReactNode) {
@@ -84,6 +96,13 @@ const components: MDXComponents = {
     <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[0.875em] text-accent-hover">
       {children}
     </code>
+  ),
+  // Fenced code blocks (also used for <Diagram> art). Renders the raw text
+  // so the inline `code` styling above doesn't apply inside blocks.
+  pre: ({ children }) => (
+    <pre className="my-6 overflow-x-auto rounded-xl border border-border bg-surface p-4 font-mono text-[0.7rem] leading-[1.35] text-text [font-variant-ligatures:none] sm:text-sm">
+      {codeBlockText(children)}
+    </pre>
   ),
   hr: () => <hr className="my-12 border-border" />,
   Todo,

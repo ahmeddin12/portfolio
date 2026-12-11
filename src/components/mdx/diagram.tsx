@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { TerminalWindow } from "@/components/terminal/terminal-window";
 
 interface DiagramProps {
@@ -5,26 +6,30 @@ interface DiagramProps {
   title: string;
   /** Plain-language description for screen readers. */
   label: string;
-  /** The ASCII diagram, passed as a template string to keep whitespace. */
-  children: string;
+  /** A fenced ```text code block holding the ASCII art. */
+  children: ReactNode;
 }
 
 /**
  * ASCII diagram in a terminal window. Scrolls sideways if it is too wide.
- * Stick to plain ASCII (+ - | v ^): box-drawing characters are not in the
- * loaded JetBrains Mono subset, and fallback fonts break the alignment.
+ *
+ * Put the art in a fenced code block, not a {`...`} expression: MDX strips
+ * leading spaces inside expressions, but keeps code blocks exact. Stick to
+ * plain ASCII (+ - | v ^): box-drawing characters are not in the loaded
+ * JetBrains Mono subset, and fallback fonts break the alignment.
  */
 export function Diagram({ title, label, children }: DiagramProps) {
   return (
     <figure className="my-8">
       <TerminalWindow title={title} bodyClassName="overflow-x-auto p-4 sm:p-6">
-        <pre
+        {/* role="img" hides the ASCII from screen readers in favour of `label`. */}
+        <div
           role="img"
           aria-label={label}
-          className="w-max font-mono text-[0.7rem] leading-[1.35] text-text [font-variant-ligatures:none] sm:text-sm"
+          className="w-max [&_pre]:m-0 [&_pre]:rounded-none [&_pre]:border-0 [&_pre]:bg-transparent [&_pre]:p-0"
         >
-          {children.replace(/^\n+|\s+$/g, "")}
-        </pre>
+          {children}
+        </div>
       </TerminalWindow>
     </figure>
   );

@@ -379,10 +379,8 @@ export const projects: Project[] = [
       "Stock market app with price tracking, alerts and watchlists, using Inngest workflows and AI (Gemini) features.",
     stack: ["Next.js", "TypeScript", "Inngest", "Gemini", "Nodemailer"],
     featured: false,
-    hasCaseStudy: true,
+    hasCaseStudy: false,
     badge: "learning project",
-    notice:
-      'Learning project, built while following a tutorial. See "My role" for what I added.',
     links: [
       {
         kind: "github",

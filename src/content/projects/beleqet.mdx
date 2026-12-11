@@ -7,7 +7,7 @@ The Beleqet suite is a group of connected products at Super SGS Trading:
 - **[Beleqet Pay](https://beleqetpay.com)**: a payments platform combining checkout, an API and a ledger for mobile money, bank and card payments. It is currently in test mode while live payment methods are approved one by one.
 - **Mobile apps and Telegram**: Expo (React Native) apps on Google Play, plus Telegram Bots and Mini Apps for job alerts, invite-and-earn referrals and challenges.
 
-<Todo>Confirm the exact stack for each product (Jobs, Bazar, Pay, mobile apps, Telegram), and which screenshots you are allowed to share.</Todo>
+<Todo>Confirm the exact stack for each product (Jobs, Bazar, Pay, mobile apps, Telegram).</Todo>
 
 ## My role
 
@@ -18,11 +18,9 @@ I joined Super SGS Trading in September 2026 as Full Stack Developer and Technic
 - I built Beleqet Bazar and Beleqet Pay.
 - I shipped the Expo (React Native) apps on Google Play, and the Telegram Bots and Mini Apps.
 
-<Todo>Add the size of the team you lead or work with (only if you are comfortable sharing it).</Todo>
-
 ## The problem
 
-<Todo>In 2 or 3 sentences: what problem does the Beleqet suite solve for its users? Keep it public and non-confidential.</Todo>
+Beleqet connects Ethiopians to work and commerce in one ecosystem: people find salaried jobs and freelance projects (with escrow-protected payments), buy and sell through vetted sellers on Bazar, and pay through local methods like Chapa and Telebirr via Beleqet Pay.
 
 ## Architecture
 
@@ -31,7 +29,9 @@ This is company work, so this page stays at the product level. Internal architec
 <Diagram
   title="products.txt"
   label="Beleqet Jobs and Beleqet Bazar both connect to Beleqet Pay, the central payment rail, which connects to Chapa and Telebirr and is designed to extend to direct bank integrations."
->{`
+>
+
+```text
 +---------------+     +---------------+
 | Beleqet Jobs  |     | Beleqet Bazar |
 +-------+-------+     +-------+-------+
@@ -49,7 +49,9 @@ This is company work, so this page stays at the product level. Internal architec
 
   designed to extend to direct
   bank integrations
-`}</Diagram>
+```
+
+</Diagram>
 
 Beleqet Pay is the central payment rail: Beleqet Jobs and Beleqet Bazar connect to it, and it connects them to Chapa and Telebirr. It is designed to extend to direct bank integrations.
 

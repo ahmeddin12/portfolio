@@ -74,7 +74,7 @@ All text lives in [`src/content/data.ts`](src/content/data.ts). Components only 
 3. Inside MDX you can use, without importing:
    - `<Todo>…</Todo>`: a visible placeholder for something still to write. Remove them all before launch (`grep -rn "<Todo>" src/content`).
    - `<Screenshot src="/images/projects/<slug>/name.png" alt="…" caption="…" />`: shows the image if the file exists, otherwise a labelled placeholder. Add `device="mobile"` for a phone screenshot.
-   - ``<Diagram title="file.txt" label="description for screen readers">{`…`}</Diagram>``: an ASCII diagram. Use plain ASCII (`+ - | v ^`), max ~43 characters wide so it fits phones.
+   - `<Diagram title="file.txt" label="description for screen readers">`, then a blank line, a fenced ` ```text ` code block with the ASCII art, a blank line and `</Diagram>`. Use a code block, not a `{…}` expression (MDX strips leading spaces inside expressions). Use plain ASCII (`+ - | v ^`), max ~43 characters wide so it fits phones.
 4. MDX files are excluded from Prettier (it breaks diagram spacing), so format them by hand.
 
 ### Screenshots

@@ -6,22 +6,22 @@ It is a **sandbox-only portfolio project**. It never moves real money, and live 
 
 ## My role
 
-Birr Rail is my own open-source project.
+Birr Rail is my own open-source project. I built it solo, as a personal portfolio project.
 
-<Todo>Confirm whether you built Birr Rail on your own, and roughly when and over how long (for example "built solo over N months in 2026").</Todo>
+<Todo>Add roughly when you built Birr Rail and how long it took.</Todo>
 
 ## The problem
 
-Without an orchestration layer, a merchant has to integrate each payment provider separately, and then deal with the hard parts itself: retried requests that could create duplicate payments, provider webhooks that arrive twice or out of order, notifications that must still be delivered when something is down, and an accurate record of where every birr is.
-
-<Todo>Confirm this problem statement, or rewrite it in your own words: what made you want to build Birr Rail?</Todo>
+Ethiopian merchants who want to accept payments must integrate each provider (Chapa, Telebirr, banks) separately, each with different APIs, webhook formats and failure modes. Birr Rail gives them one API and handles the hard parts: duplicate requests, unreliable webhooks, reconciliation and an auditable ledger.
 
 ## Architecture
 
 <Diagram
   title="architecture.txt"
-  label="Merchants call the Birr Rail API to create payments and check status, and receive notifications back. Birr Rail, built with NestJS and zod, contains payments, refunds, webhooks, an outbox, an hourly reconciliation job and provider adapters for Chapa and a sandbox. It sends payment requests to providers and receives their webhooks."
->{`
+  label="Merchants, and the Merchant Console, call the Birr Rail API to create payments and check status, and receive notifications back. Birr Rail, built with NestJS and zod, contains payments, refunds, webhooks, an outbox, an hourly reconciliation job and provider adapters for Chapa and a sandbox. It sends payment requests to providers and receives their webhooks. Caddy serves the API and console over HTTPS."
+>
+
+```text
 +- Merchants -----------------------------+
 | REST API + OpenAPI docs                 |
 | Merchant Console (Next.js)              |
@@ -44,11 +44,15 @@ Without an orchestration layer, a merchant has to integrate each payment provide
 | Chapa · Sandbox (simulates declines,    |
 | duplicate and out-of-order webhooks)    |
 +-----------------------------------------+
-`}</Diagram>
 
-All state lives in PostgreSQL: payments, the outbox and the ledger. Instead of running a separate message broker, background work uses PostgreSQL's `FOR UPDATE SKIP LOCKED` together with leases. Requests are validated with zod, the API is documented with OpenAPI, and the whole stack runs with Docker Compose and Caddy.
+  HTTPS via Caddy for the API and Console
+```
 
-<Todo>Check the diagram against the real code. In particular: how the Merchant Console talks to the API, and what Caddy does in the setup.</Todo>
+</Diagram>
+
+The Merchant Console is a Next.js app that calls the same REST API as merchants, authenticated with the merchant's credentials. Caddy is the reverse proxy in front of the API and the console, handling HTTPS.
+
+All state lives in PostgreSQL: payments, the outbox and the ledger. Workers use PostgreSQL's `FOR UPDATE SKIP LOCKED` and leases instead of a message broker. Requests are validated with zod, the API is documented with OpenAPI, and the whole stack runs with Docker Compose.
 
 ## Key features
 

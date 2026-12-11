@@ -11,11 +11,13 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 | fix   | `049a6e4` | Hero name visible ~360ms after first paint and counted for LCP; "VPS & server management" skill                                                                     |
 | 3     | `d9a4e52` | Experience as a `git log` timeline (4 roles, newest first); featured project cards + "More projects" grid                                                           |
 | 4     | `035e572` | MDX case studies at `/projects/[slug]` for birr-rail, beleqet, abay-suite, restoran, signalist, with visible `<Todo>` markers, screenshot placeholders and diagrams |
+| 4b    | (this)    | Case study answers applied; Signalist case study removed (card only); 13 `<Todo>` markers left                                                                      |
 
 ## Key decisions
 
 - **Stack**: Next.js 16.5 (App Router, `cacheComponents` + `partialPrefetching` on), React 19, Tailwind 4 (tokens in `globals.css`), `@next/mdx`, lucide-react, framer-motion, zod, Resend. Approved extras: `@mdx-js/loader`, `@mdx-js/react`, `@types/mdx`, `prettier-plugin-tailwindcss`. Ask before adding anything else.
-- **Content rules**: only facts from the brief. Anything missing is a visible `<Todo>`. Company work (Beleqet, Abay) stays at product level: no internal architecture, schemas or security details. Abay is marked as a team project, Birr Rail as sandbox-only, Signalist as a learning project.
+- **Content rules**: only facts from the brief. Anything missing is a visible `<Todo>`. Company work (Beleqet, Abay) stays at product level: no internal architecture, schemas or security details. Abay is marked as a team project, Birr Rail as sandbox-only, Signalist as a learning project. Never mention team sizes.
+- **Signalist has no case study** (removed at Ahmed's request); it is a "More projects" card with the "learning project" badge.
 - **No project filter tabs** and no category field on projects.
 - **Hero typing is pure CSS** (`.typed`, `.reveal`, `.cursor` in `globals.css`). Output is hidden with `visibility`, not `opacity`, so Chrome counts the h1 for LCP. Reduced motion shows everything immediately.
 - **Case study header data** (title, summary, stack, links, badge, notice) comes from `data.ts`. The MDX holds only the body.
@@ -27,6 +29,7 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 - `LayoutProps` / `PageProps` globals only exist after `next dev`/`build`, so explicit prop types are used to keep `tsc --noEmit` working on a fresh clone.
 - `cn()` does not merge conflicting Tailwind classes. Don't pass `hidden` or a padding override to a component that sets its own; use a wrapper or a replacing prop (see `TerminalWindow`'s `bodyClassName`).
 - JetBrains Mono's `latin` subset has no box-drawing characters, so diagrams use plain ASCII (`+ - | v ^`), max ~43 columns.
+- MDX strips up to two leading spaces per line inside multi-line `{…}` expressions, so diagram art goes in a fenced ` ```text ` block inside `<Diagram>`.
 - Prettier's MDX parser breaks diagram whitespace, so `*.mdx` is in `.prettierignore`.
 - With Cache Components, an unknown `/projects/<slug>` returns HTTP 200 with the not-found UI and `noindex` (a "soft 404"). A Proxy check would give a true 404 if ever needed.
 - Line endings are pinned to LF in `.gitattributes`.
@@ -39,7 +42,7 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 
 ## Needed from Ahmed
 
-- [ ] Answers to the 26 `<Todo>` markers: `grep -rn "<Todo>" src/content/projects`
+- [ ] Answers to the 13 remaining `<Todo>` markers: `grep -rn "<Todo>" src/content/projects`
 - [ ] Photo: `public/images/ahmed.jpg` (4:5, at least 800×1000)
 - [ ] CV: `public/cv/Ahmed_Mahmud_CV.pdf`
 - [ ] Screenshots in `public/images/projects/<slug>/` (PNG, JPG or WebP; desktop 1600×1000, phone 1080×2340):
@@ -47,6 +50,5 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
   - beleqet: `jobs`, `bazar`, `pay`, `mobile-app` (phone)
   - abay-suite: `abaymart`, `abay-stock`, `andromeda-properties`
   - restoran: `menu`, `checkout`, `admin-panel`
-  - signalist: `dashboard`, `watchlist`
 - [ ] Review of the project card summaries in `data.ts`
 - [ ] Resend API key (phase 5)
