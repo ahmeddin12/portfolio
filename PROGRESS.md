@@ -61,7 +61,7 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 ### Must-have before going live
 
 - [ ] **CV**: `public/cv/Ahmed_Mahmud_CV.pdf` (every "Download CV" button points here)
-- [ ] **Photo**: `public/images/ahmed.jpg` (4:5, at least 800×1000), replacing the "AM" placeholder
+- [x] **Photo**: `public/images/ahmed.jpg` added (800×1000)
 - [ ] **Card summaries** in `data.ts` reviewed
 - [ ] **Resend**: an API key, and `CONTACT_TO_EMAIL` set to the email the Resend account uses (until a domain is verified)
 - [ ] **Vercel env vars**: `SITE_URL`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, then redeploy (see README, "Deploy to Vercel")
