@@ -279,10 +279,9 @@ export const projects: Project[] = [
       { kind: "live", label: "Beleqet Pay", href: "https://beleqetpay.com" },
     ],
     highlights: [
-      "[Beleqet Jobs](https://beleqetjobs.com): salaried jobs and freelance projects with escrow-protected payments, serving 7,000+ users and 12,000+ job listings.",
-      "[Beleqet Bazar](https://beleqetbazar.com): marketplace where vetted sellers offer products, vehicles, property, food delivery, lodging, event bookings and rentals.",
-      "[Beleqet Pay](https://beleqetpay.com): central payment rail connecting Jobs and Bazar to Chapa and Telebirr.",
-      "Expo (React Native) apps on Google Play, plus Telegram Bots and Mini Apps for job alerts, referrals and challenges.",
+      "Freelance marketplace on [Beleqet Jobs](https://beleqetjobs.com): employers compare bids, freelancers work under escrow-protected contracts, and funds reach their wallet after a 3-day hold.",
+      "Telegram: post jobs from the Jobs bot, save jobs and post step by step in the Mini App, and get application updates in the bot.",
+      'Career tools: CV Maker, Resume Brain (fills in contact details and skills from an uploaded CV) and "Jobs for you" matches with the reason for each.',
     ],
   },
   {
