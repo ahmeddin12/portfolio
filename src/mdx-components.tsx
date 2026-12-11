@@ -5,6 +5,7 @@ import {
   isValidElement,
   type ReactNode,
 } from "react";
+import { DataTable } from "@/components/mdx/data-table";
 import { Diagram } from "@/components/mdx/diagram";
 import { Screenshot } from "@/components/mdx/screenshot";
 import { Todo } from "@/components/mdx/todo";
@@ -58,7 +59,7 @@ function MdxLink({
 }
 
 // Typography for case-study MDX, plus the custom components MDX files can
-// use without importing them: <Todo>, <Screenshot>, <Diagram>.
+// use without importing them: <Todo>, <Screenshot>, <Diagram>, <DataTable>.
 const components: MDXComponents = {
   h2: ({ children }) => (
     <h2
@@ -108,6 +109,7 @@ const components: MDXComponents = {
   Todo,
   Screenshot,
   Diagram,
+  DataTable,
 };
 
 export function useMDXComponents(): MDXComponents {

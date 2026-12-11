@@ -14,7 +14,8 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 | 4b    | `73f75f8` | Case study answers applied; Signalist case study removed (card only); 13 `<Todo>` markers left                                                                                                  |
 | 5     | `9c9d5cd` | Contact form: Server Action + Resend, shared zod validation (browser and server), honeypot, 5/hour/IP in-memory rate limit, terminal-style status line, works without JavaScript                |
 | 6     | `1a5d546` | Scroll reveals (framer-motion, once), custom 404, sitemap, robots, JSON-LD Person, Open Graph/Twitter metadata with generated terminal-style social images, accessibility and responsive pass   |
-| 7     | (this)    | Final checks: full axe-core report (0 violations), Lighthouse mobile runs, `zod/mini` and lazy framer-motion features to cut client JS, case-study layout-shift fix, Deploy to Vercel checklist |
+| 7     | `96537ec` | Final checks: full axe-core report (0 violations), Lighthouse mobile runs, `zod/mini` and lazy framer-motion features to cut client JS, case-study layout-shift fix, Deploy to Vercel checklist |
+| 7b    | (latest)  | Final case-study answers: all `<Todo>` markers resolved; Birr Rail load-test story and results table (`<DataTable>`); Beleqet stack confirmed, no screenshots for now                           |
 
 ## Key decisions
 
@@ -61,7 +62,6 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 
 - [ ] **CV**: `public/cv/Ahmed_Mahmud_CV.pdf` (every "Download CV" button points here)
 - [ ] **Photo**: `public/images/ahmed.jpg` (4:5, at least 800×1000), replacing the "AM" placeholder
-- [ ] **13 case-study TODOs** answered or marked "remove" (they show as amber boxes on the live pages): `grep -rn "<Todo>" src/content/projects`
 - [ ] **Card summaries** in `data.ts` reviewed
 - [ ] **Resend**: an API key, and `CONTACT_TO_EMAIL` set to the email the Resend account uses (until a domain is verified)
 - [ ] **Vercel env vars**: `SITE_URL`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, then redeploy (see README, "Deploy to Vercel")
@@ -69,9 +69,9 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 
 ### Nice-to-have later
 
+- [ ] **Beleqet screenshots**: none for now. To add later, put a `## Screenshots` section back in `beleqet.mdx`.
 - [ ] **Screenshots** in `public/images/projects/<slug>/` (PNG, JPG or WebP; desktop 1600×1000, phone 1080×2340):
   - birr-rail: `merchant-console`, `api-docs`, `tests`
-  - beleqet: `jobs`, `bazar`, `pay`, `mobile-app` (phone)
   - abay-suite: `abaymart`, `abay-stock`, `andromeda-properties`
   - restoran: `menu`, `checkout`, `admin-panel`
 - [ ] **Custom domain**: add in Vercel, update `SITE_URL`, redeploy; verify it in Resend and set `CONTACT_FROM_EMAIL`

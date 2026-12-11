@@ -255,7 +255,14 @@ export const projects: Project[] = [
     name: "Beleqet Suite",
     summary:
       "The Beleqet product suite: a jobs platform, an e-commerce marketplace, a payment rail and mobile apps, which I lead as technical lead.",
-    stack: ["Next.js", "NestJS", "Expo", "PostgreSQL", "Telegram Bot API"],
+    stack: [
+      "Next.js",
+      "NestJS",
+      "PostgreSQL",
+      "Prisma",
+      "Expo",
+      "Telegram Bot API",
+    ],
     featured: true,
     hasCaseStudy: true,
     badge: "company work",

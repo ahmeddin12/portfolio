@@ -6,9 +6,7 @@ It is a **sandbox-only portfolio project**. It never moves real money, and live 
 
 ## My role
 
-Birr Rail is my own open-source project. I built it solo, as a personal portfolio project.
-
-<Todo>Add roughly when you built Birr Rail and how long it took.</Todo>
+Birr Rail is my own open-source project. I built it solo, as a personal portfolio project, over about six weeks, finishing in December 2026.
 
 ## The problem
 
@@ -79,7 +77,11 @@ Providers can deliver the same webhook more than once, or deliver an older event
 
 Money movements are recorded in an append-only double-entry ledger. A database trigger enforces it, so the rules hold even if application code has a bug. Money is stored as integer santim to avoid rounding errors, and an hourly reconciliation job checks the records.
 
-<Todo>If you have one, add a concrete story for one of these challenges: a bug you hit, a design you changed, or something you learned the hard way.</Todo>
+### Load testing found a bottleneck
+
+After load-testing the sandbox, I found a bottleneck. I reduced the database round trips per payment and switched to non-blocking logging. At 30 payments per second, this cut CPU time per request from 13.0 to 11.4 ms and p95 latency from 115 to 79 ms, and async logging brought CPU time down to 10.4 ms.
+
+I also removed Redis and used PostgreSQL as the queue (`FOR UPDATE SKIP LOCKED` plus leases), which simplified the system, and then added chaos tests for worker and Postgres outages.
 
 ## Results
 
@@ -87,7 +89,17 @@ Money movements are recorded in an append-only double-entry ledger. A database t
 - **Load, chaos and backup-restore tests** on top of the automated suite.
 - **Sandbox only**: Birr Rail has never moved real money.
 
-<Todo>Add any real numbers from your load tests (for example throughput or latency). Only measured figures, no estimates.</Todo>
+<DataTable
+  caption="Load and chaos tests, measured on a laptop, not a server"
+  columns={["Test", "Result"]}
+  rows={[
+    ["50 identical requests at once", "One payment and one provider call, in each of 20 rounds"],
+    ["30 payments/s for 5 minutes with 10% retries", "Median 33 ms, p95 84 ms, no errors in 9,001 requests"],
+    ["1,000 webhooks at once, including 200 duplicates", "800 stored, each payment moved once; the worker finished 6.6 s after the last delivery"],
+    ["Worker killed for 2 minutes under traffic", "~460 queued webhooks cleared in 30 s after restart, nothing lost"],
+    ["Postgres stopped for 20 s under traffic", "No order paid twice; recovered within a second"],
+  ]}
+/>
 
 ## Screenshots
 
