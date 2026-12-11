@@ -44,7 +44,7 @@ export function About() {
                   <dt className="flex shrink-0 gap-4 sm:w-[calc(2.25rem+12ch)]">
                     <span
                       aria-hidden="true"
-                      className="w-5 text-right text-muted/60 select-none"
+                      className="w-5 text-right text-muted/80 select-none"
                     >
                       {index + 1}
                     </span>

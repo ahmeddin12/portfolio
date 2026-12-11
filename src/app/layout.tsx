@@ -32,6 +32,20 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
   alternates: { canonical: "/" },
+  // Images come from the opengraph-image / twitter-image files.
+  openGraph: {
+    type: "website",
+    siteName: profile.name,
+    locale: "en_US",
+    url: "/",
+    title,
+    description: profile.tagline,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: profile.tagline,
+  },
 };
 
 export const viewport: Viewport = {
@@ -49,6 +63,13 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
+        {/* Without JavaScript, scroll-reveal content must not stay hidden. */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              "<style>[data-reveal]{opacity:1!important;transform:none!important}</style>",
+          }}
+        />
         <div id="top" />
         <a
           href="#main"

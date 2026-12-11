@@ -44,19 +44,22 @@ npm run dev                  # http://localhost:3000
 
 ```
 src/
-  app/                 routes, layout, global styles, metadata files
+  app/                 routes, layout, global styles, 404, sitemap, robots, social images
+    actions/           Server Actions (contact form)
+  assets/fonts/        JetBrains Mono TTF, only used to draw the social images (OFL licence)
   components/
+    contact/           contact form (client component)
     layout/            site nav and footer
     mdx/               components usable inside case studies (Todo, Screenshot, Diagram)
     projects/          project cards and case-study header/nav
     sections/          home page sections
     terminal/          terminal UI pieces (prompt, window, cursor)
-    ui/                generic building blocks (buttons, sections, tags, icons)
+    ui/                generic building blocks (buttons, sections, tags, icons, Reveal)
   content/
     data.ts            ALL site copy: profile, links, skills, experience, projects
     projects/*.mdx     case study bodies, one file per slug
     types.ts           shapes for data.ts
-  lib/                 helpers (utils, site URL, project lookups, hooks)
+  lib/                 helpers (validation, email, rate limit, OG images, JSON-LD, utils)
   mdx-components.tsx   typography and components for MDX
 public/
   cv/                  put Ahmed_Mahmud_CV.pdf here
@@ -88,3 +91,16 @@ All text lives in [`src/content/data.ts`](src/content/data.ts). Components only 
 ### Screenshots
 
 Put files in `public/images/projects/<slug>/` using the names the placeholders show. Desktop screenshots: **1600×1000** (16:10). Phone screenshots: **1080×2340**. PNG, JPG or WebP all work with the same base name. Rebuild to pick up new files.
+
+## SEO and sharing
+
+- **Set `SITE_URL`** in production. Canonical URLs, the sitemap, `robots.txt` and social image URLs are all built from it.
+- **Social images** (Open Graph and Twitter/X cards) are generated at build time as 1200×630 terminal windows: one for the site (`src/app/opengraph-image.tsx`) and one per case study (`src/app/projects/[slug]/opengraph-image.tsx`). The shared design is in `src/lib/og.tsx`. They update automatically from `data.ts`.
+- **Structured data**: the home page includes a schema.org `Person` (JSON-LD) built from `data.ts` in `src/lib/json-ld.ts`.
+- `/sitemap.xml` lists the home page and every case study; `/robots.txt` allows everything.
+
+## Motion and accessibility
+
+- Home sections fade up once as they scroll into view (`src/components/ui/reveal.tsx`, framer-motion). The hero typing effect is pure CSS.
+- With `prefers-reduced-motion`, all animation is skipped and content shows immediately. Without JavaScript, content is never hidden either.
+- Keyboard: a "Skip to content" link appears on the first Tab, every interactive element has an amber focus ring, and the mobile menu traps focus and closes with Escape.

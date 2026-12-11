@@ -4,15 +4,16 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 
 ## Done
 
-| Phase | Commit    | What                                                                                                                                                                             |
-| ----- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1     | `822ac3b` | Next.js 16 + TypeScript + Tailwind 4 setup, design tokens, fonts, sticky nav (active section, mobile menu), footer, all content in `src/content/data.ts`                         |
-| 2     | `8c74b62` | Terminal window component, hero with typing effect, About (photo frame, `profile.yml` facts), Skills (flag-style tags)                                                           |
-| fix   | `049a6e4` | Hero name visible ~360ms after first paint and counted for LCP; "VPS & server management" skill                                                                                  |
-| 3     | `d9a4e52` | Experience as a `git log` timeline (4 roles, newest first); featured project cards + "More projects" grid                                                                        |
-| 4     | `035e572` | MDX case studies at `/projects/[slug]` for birr-rail, beleqet, abay-suite, restoran, signalist, with visible `<Todo>` markers, screenshot placeholders and diagrams              |
-| 4b    | `73f75f8` | Case study answers applied; Signalist case study removed (card only); 13 `<Todo>` markers left                                                                                   |
-| 5     | (this)    | Contact form: Server Action + Resend, shared zod validation (browser and server), honeypot, 5/hour/IP in-memory rate limit, terminal-style status line, works without JavaScript |
+| Phase | Commit    | What                                                                                                                                                                                          |
+| ----- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | `822ac3b` | Next.js 16 + TypeScript + Tailwind 4 setup, design tokens, fonts, sticky nav (active section, mobile menu), footer, all content in `src/content/data.ts`                                      |
+| 2     | `8c74b62` | Terminal window component, hero with typing effect, About (photo frame, `profile.yml` facts), Skills (flag-style tags)                                                                        |
+| fix   | `049a6e4` | Hero name visible ~360ms after first paint and counted for LCP; "VPS & server management" skill                                                                                               |
+| 3     | `d9a4e52` | Experience as a `git log` timeline (4 roles, newest first); featured project cards + "More projects" grid                                                                                     |
+| 4     | `035e572` | MDX case studies at `/projects/[slug]` for birr-rail, beleqet, abay-suite, restoran, signalist, with visible `<Todo>` markers, screenshot placeholders and diagrams                           |
+| 4b    | `73f75f8` | Case study answers applied; Signalist case study removed (card only); 13 `<Todo>` markers left                                                                                                |
+| 5     | `9c9d5cd` | Contact form: Server Action + Resend, shared zod validation (browser and server), honeypot, 5/hour/IP in-memory rate limit, terminal-style status line, works without JavaScript              |
+| 6     | (this)    | Scroll reveals (framer-motion, once), custom 404, sitemap, robots, JSON-LD Person, Open Graph/Twitter metadata with generated terminal-style social images, accessibility and responsive pass |
 
 ## Key decisions
 
@@ -35,10 +36,12 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 - Prettier's MDX parser breaks diagram whitespace, so `*.mdx` is in `.prettierignore`.
 - With Cache Components, an unknown `/projects/<slug>` returns HTTP 200 with the not-found UI and `noindex` (a "soft 404"). A Proxy check would give a true 404 if ever needed.
 - Line endings are pinned to LF in `.gitattributes`.
+- Social images use TTF fonts from `src/assets/fonts` (next/og can't read woff2). The page title template doesn't apply to `og:title`, so case studies set it in full.
+- Headless Chrome needs focus emulation for `:focus` styles to apply in screenshots and tests.
+- Accessibility was checked with custom DOM checks and computed contrast ratios. A full axe-core run was blocked by tool permissions in this environment; it can be done in phase 7 if allowed.
 
 ## Left to do
 
-- **Phase 6, Polish**: framer-motion fade-up per section (once, respecting reduced motion), responsive checks at 360/768/1280, accessibility pass, `sitemap.ts`, `robots.ts`, JSON-LD `Person`, Open Graph/Twitter metadata with a terminal-style OG image via `next/og`, custom `not-found` page (`bash: page: command not found`).
 - **Phase 7, Final check**: lint, typecheck, build, Lighthouse checklist (target 95+ on mobile), final README, list of everything still needed from Ahmed.
 
 ## Needed from Ahmed

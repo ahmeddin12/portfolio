@@ -221,4 +221,10 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  /* Scroll reveals (framer-motion inline styles) are shown as-is. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

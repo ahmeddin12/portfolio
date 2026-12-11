@@ -7,6 +7,7 @@ import { CaseStudyNav } from "@/components/projects/case-study-nav";
 import { Cursor } from "@/components/terminal/cursor";
 import { Prompt } from "@/components/terminal/prompt";
 import { Container } from "@/components/ui/container";
+import { profile } from "@/content/data";
 import {
   caseStudies,
   getAdjacentCaseStudies,
@@ -29,14 +30,25 @@ export async function generateMetadata({
   if (!project) return {};
 
   const path = `/projects/${project.slug}`;
+  const title = `${project.name} case study`;
+  // The title template doesn't apply to social titles, so add the name here.
+  const socialTitle = `${title} · ${profile.name}`;
+  // Images come from this segment's opengraph-image / twitter-image files.
   return {
-    title: `${project.name} case study`,
+    title,
     description: project.summary,
     alternates: { canonical: path },
     openGraph: {
       type: "article",
+      siteName: profile.name,
+      locale: "en_US",
       url: path,
-      title: `${project.name} case study`,
+      title: socialTitle,
+      description: project.summary,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: socialTitle,
       description: project.summary,
     },
   };

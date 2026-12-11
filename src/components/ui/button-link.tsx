@@ -43,9 +43,12 @@ export function ButtonLink({
     return <Link href={href} className={classes} {...props} />;
   }
 
-  const externalProps = isExternal(href)
-    ? { target: "_blank", rel: "noopener noreferrer" }
-    : {};
+  // External links always open in a new tab; any new tab gets rel="noopener".
+  const target = props.target ?? (isExternal(href) ? "_blank" : undefined);
+  const rel =
+    props.rel ?? (target === "_blank" ? "noopener noreferrer" : undefined);
 
-  return <a href={href} className={classes} {...externalProps} {...props} />;
+  return (
+    <a href={href} className={classes} {...props} target={target} rel={rel} />
+  );
 }

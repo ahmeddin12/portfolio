@@ -34,6 +34,10 @@ export interface Profile {
   /** Used in the terminal prompt: `user@host:~$` */
   prompt: { user: string; host: string };
   copyright: string;
+  /** For search engines (JSON-LD): university attended. */
+  school: string;
+  /** For search engines (JSON-LD). */
+  spokenLanguages: string[];
 }
 
 export interface Fact {

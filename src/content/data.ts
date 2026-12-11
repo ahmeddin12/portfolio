@@ -28,6 +28,9 @@ export const profile: Profile = {
   cvPath: "/cv/Ahmed_Mahmud_CV.pdf",
   photo: { src: "/images/ahmed.jpg", alt: "Portrait of Ahmed Mahmud" },
   prompt: { user: "ahmed", host: "addis" },
+  // Used for search engines (structured data).
+  school: "Haramaya University",
+  spokenLanguages: ["Amharic", "English"],
   copyright: "© 2026 Ahmed Mahmud · Built with Next.js, deployed on Vercel",
 };
 
