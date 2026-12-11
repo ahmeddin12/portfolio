@@ -1,6 +1,6 @@
 /**
  * Absolute base URL of the site, used for canonical URLs, Open Graph and the
- * sitemap. Set `SITE_URL` in production (e.g. https://ahmed.vercel.app).
+ * sitemap. Set `SITE_URL` in production: https://ahmed-mahmud.vercel.app
  * On Vercel it falls back to the project's production domain.
  */
 function resolveSiteUrl() {

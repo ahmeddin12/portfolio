@@ -2,7 +2,7 @@ import { SocialIcon } from "@/components/ui/social-icon";
 import { socialLinks } from "@/content/data";
 import { cn, isExternal } from "@/lib/utils";
 
-/** Row of square icon links (GitHub, LinkedIn, Email). */
+/** Row of square icon links: GitHub, LinkedIn, X, Telegram, Email. */
 export function SocialLinks({ className }: { className?: string }) {
   return (
     <ul className={cn("flex items-center gap-2", className)}>

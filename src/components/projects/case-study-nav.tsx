@@ -1,20 +1,20 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
-import type { Project } from "@/content/types";
+import type { CaseStudy } from "@/content/types";
 import { cn } from "@/lib/utils";
 
 function NavCard({
-  project,
+  caseStudy,
   direction,
 }: {
-  project: Project;
+  caseStudy: CaseStudy;
   direction: "previous" | "next";
 }) {
   const isNext = direction === "next";
   return (
     <Link
-      href={`/projects/${project.slug}`}
+      href={`/projects/${caseStudy.slug}`}
       className={cn(
         "group block rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent",
         isNext && "sm:col-start-2 sm:text-right",
@@ -34,7 +34,7 @@ function NavCard({
         {isNext ? "next case study" : "previous case study"}
       </span>
       <span className="mt-2 block font-mono text-lg font-semibold text-text transition-colors group-hover:text-accent">
-        {project.name}
+        {caseStudy.name}
       </span>
     </Link>
   );
@@ -45,16 +45,18 @@ export function CaseStudyNav({
   previous,
   next,
 }: {
-  previous?: Project;
-  next?: Project;
+  previous?: CaseStudy;
+  next?: CaseStudy;
 }) {
   if (!previous && !next) return null;
 
   return (
     <nav aria-label="More case studies" className="border-t border-border">
       <Container className="grid gap-4 py-12 sm:grid-cols-2">
-        {previous ? <NavCard project={previous} direction="previous" /> : null}
-        {next ? <NavCard project={next} direction="next" /> : null}
+        {previous ? (
+          <NavCard caseStudy={previous} direction="previous" />
+        ) : null}
+        {next ? <NavCard caseStudy={next} direction="next" /> : null}
       </Container>
     </nav>
   );

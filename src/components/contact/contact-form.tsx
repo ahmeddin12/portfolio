@@ -44,9 +44,6 @@ function Field({
   return (
     <div>
       <label htmlFor={id} className="font-mono text-sm text-text">
-        <span aria-hidden="true" className="text-accent">
-          --
-        </span>
         {label}
       </label>
       {children}
@@ -135,7 +132,7 @@ export function ContactForm() {
       noValidate
       className="space-y-5"
     >
-      <Field id="contact-name" label="name" error={errors.name}>
+      <Field id="contact-name" label="Name" error={errors.name}>
         <input
           {...fieldProps("name")}
           type="text"
@@ -145,7 +142,7 @@ export function ContactForm() {
         />
       </Field>
 
-      <Field id="contact-email" label="email" error={errors.email}>
+      <Field id="contact-email" label="Email" error={errors.email}>
         <input
           {...fieldProps("email")}
           type="email"
@@ -155,7 +152,7 @@ export function ContactForm() {
         />
       </Field>
 
-      <Field id="contact-message" label="message" error={errors.message}>
+      <Field id="contact-message" label="Message" error={errors.message}>
         <textarea
           {...fieldProps("message")}
           rows={6}

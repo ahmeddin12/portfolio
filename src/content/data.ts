@@ -4,6 +4,7 @@
  */
 import type {
   About,
+  CaseStudy,
   NavLink,
   Profile,
   Project,
@@ -19,19 +20,21 @@ import type {
 export const profile: Profile = {
   name: "Ahmed Mahmud",
   role: "Full Stack Developer",
+  headline: "I build software that works in the real world.",
   tagline:
-    "I build e-commerce platforms, SaaS products and payment systems with TypeScript, React, Next.js and NestJS.",
+    "Full stack developer shipping web and mobile products used by thousands of people across Ethiopia.",
+  description:
+    "Ahmed Mahmud, full stack developer building fast, reliable web and mobile products with TypeScript, React, Next.js and NestJS.",
   location: "Addis Ababa, Ethiopia",
   availability: "Available for new opportunities",
   workPreference: "open to remote",
   email: "ahmed01.dev@gmail.com",
   cvPath: "/cv/Ahmed_Mahmud_CV.pdf",
   photo: { src: "/images/ahmed.jpg", alt: "Portrait of Ahmed Mahmud" },
-  prompt: { user: "ahmed", host: "addis" },
   // Used for search engines (structured data).
   school: "Haramaya University",
   spokenLanguages: ["Amharic", "English"],
-  copyright: "© 2026 Ahmed Mahmud · Built with Next.js, deployed on Vercel",
+  copyright: "© 2026 Ahmed Mahmud · Addis Ababa, Ethiopia",
 };
 
 export const socialLinks: SocialLink[] = [
@@ -48,6 +51,18 @@ export const socialLinks: SocialLink[] = [
     handle: "in/ahmeddin12",
   },
   {
+    label: "X",
+    href: "https://x.com/hamoudi_6108",
+    icon: "x",
+    handle: "@hamoudi_6108",
+  },
+  {
+    label: "Telegram",
+    href: "https://t.me/ibnuMahmud",
+    icon: "telegram",
+    handle: "@ibnuMahmud",
+  },
+  {
     label: "Email",
     href: `mailto:${profile.email}`,
     icon: "email",
@@ -59,7 +74,7 @@ export const navLinks: NavLink[] = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
+  { id: "work", label: "Work" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -69,15 +84,19 @@ export const navLinks: NavLink[] = [
 
 export const about: About = {
   bio: [
-    "I'm a full stack developer with 3 years of experience, based in Addis Ababa, Ethiopia. I specialise in TypeScript, React, Next.js and NestJS, and I also build production backends with Laravel and Django.",
-    "I've built e-commerce marketplaces, SaaS platforms, payment systems and Telegram integrations used by thousands of people. I enjoy owning features end to end, from database and API design to fast, responsive interfaces, and I care about building systems that are reliable, well tested and simple to use.",
+    "I'm a full stack developer with 3 years of experience, based in Addis Ababa, Ethiopia. I work mainly with TypeScript, React, Next.js, React Native, NestJS, Prisma and PostgreSQL, and I enjoy owning features end to end, from database design and APIs to fast, polished interfaces. I've built products used by thousands of people, and I care about software that is reliable, well tested and simple to use.",
+  ],
+  builds: [
+    { label: "Web platforms", icon: "web" },
+    { label: "Mobile apps", icon: "mobile" },
+    { label: "Telegram bots & Mini Apps", icon: "telegram" },
+    { label: "Automations", icon: "automation" },
   ],
   facts: [
-    { key: "location", value: "Addis Ababa, Ethiopia" },
-    { key: "experience", value: "3 years" },
-    { key: "focus", value: "Full stack · Payments · E-commerce · SaaS" },
-    { key: "languages", value: "Amharic (native), English (fluent)" },
-    { key: "education", value: "BSc Computer Science, Haramaya University" },
+    { label: "Location", value: "Addis Ababa, Ethiopia" },
+    { label: "Experience", value: "3 years" },
+    { label: "Languages", value: "Amharic (native), English (fluent)" },
+    { label: "Education", value: "BSc Computer Science, Haramaya University" },
   ],
 };
 
@@ -97,7 +116,8 @@ export const skillGroups: SkillGroup[] = [
     items: [
       "React",
       "Next.js",
-      "Expo (React Native)",
+      "React Native",
+      "Expo",
       "Tailwind CSS",
       "Redux",
       "Zustand",
@@ -221,33 +241,171 @@ export const experience: Role[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Projects                                                            */
+/* Selected work (in display order)                                    */
+/* Covers: public/images/projects/<slug>/cover.webp (1440×900 at 2x).  */
+/* Optional phone shot: public/images/projects/<slug>/mobile.webp.     */
+/* PNG or JPG work too.                                                */
 /* ------------------------------------------------------------------ */
 
 export const projects: Project[] = [
   {
+    slug: "abaymart",
+    name: "AbayMart",
+    layout: "flagship",
+    description:
+      "A multi-vendor marketplace where verified vendors sell across 10+ product categories, with Telebirr and cash-on-delivery payments and apps for Android and iOS.",
+    highlights: [
+      "Built B2B (wholesale) support for business buyers",
+      "Multi-vendor storefronts with verified vendors",
+      "Web, Android and iOS from one Turborepo monorepo",
+    ],
+    stack: ["Next.js", "NestJS", "Turborepo"],
+    platforms: ["web", "android", "ios"],
+    links: [{ kind: "live", href: "https://abbaymart.com" }],
+    caseStudy: "abay-suite",
+  },
+  {
+    slug: "beleqet-jobs",
+    name: "Beleqet Jobs",
+    layout: "flagship",
+    description:
+      "A jobs and freelance platform where employers post roles and projects, freelancers work under escrow-protected contracts, and job seekers get matched openings and alerts on Telegram.",
+    highlights: [
+      "7,000+ users and 12,000+ job listings",
+      "Escrow-protected freelance contracts with wallet payouts",
+      "Telegram bot and Mini App for job alerts and posting",
+    ],
+    stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma"],
+    platforms: ["web", "android", "telegram"],
+    links: [{ kind: "live", href: "https://beleqetjobs.com" }],
+    caseStudy: "beleqet",
+  },
+  {
     slug: "birr-rail",
     name: "Birr Rail",
-    summary:
-      "Payment orchestration platform for Ethiopian providers: merchants integrate once through one API for payments, webhooks, a double-entry ledger and reconciliation.",
+    layout: "flagship",
+    description:
+      "A payment orchestration platform for Ethiopian providers. Merchants integrate once, and Birr Rail handles payments, webhooks, a double-entry ledger and reconciliation.",
+    highlights: [
+      "1,390+ automated tests, plus load and chaos testing",
+      "Idempotent payments and signature-verified webhooks",
+      "Sandbox only: never moves real money",
+    ],
     stack: ["NestJS", "Next.js", "PostgreSQL", "Prisma", "Docker"],
-    featured: true,
-    hasCaseStudy: true,
-    badge: "sandbox only",
-    context: "Personal project · never moves real money",
-    notice:
-      "Sandbox-only portfolio project. It never moves real money; live use would need provider approval and regulatory review.",
+    platforms: ["web"],
+    links: [
+      { kind: "github", href: "https://github.com/ahmeddin12/birr-rail" },
+    ],
+    caseStudy: "birr-rail",
+    frameLabel: "Birr Rail · sandbox",
+    coverAlt:
+      "Birr Rail cover: the sandbox Merchant Console and a demo shop, next to key reliability results",
+    // 16:9 artwork: keep the title on the left, let the windows run off the right.
+    coverPosition: "left top",
+  },
+  {
+    slug: "beleqet-bazar",
+    name: "Beleqet Bazar",
+    layout: "card",
+    description:
+      "A marketplace where vetted sellers offer products, vehicles, property, food delivery, lodging, event bookings and rentals, all in one place and priced in birr.",
+    stack: ["Next.js", "NestJS", "PostgreSQL"],
+    platforms: ["web", "android"],
+    links: [{ kind: "live", href: "https://beleqetbazar.com" }],
+    caseStudy: "beleqet",
+  },
+  {
+    slug: "andromeda",
+    name: "Andromeda Properties",
+    layout: "card",
+    description:
+      "A real estate platform with property search by location, type and price, a map view and enquiry forms, available in English, Amharic and Arabic.",
+    stack: ["Next.js", "NestJS", "Turborepo"],
+    platforms: ["web"],
+    links: [{ kind: "live", href: "https://andromedapropertiesplc.com" }],
+    caseStudy: "abay-suite",
+  },
+  {
+    slug: "abay-stock",
+    name: "Abay Stock",
+    layout: "card",
+    description:
+      "A multi-store SaaS that helps businesses manage inventory, sales and customer credit across all their shops.",
+    stack: ["Next.js", "NestJS", "Turborepo"],
+    platforms: ["web"],
+    links: [{ kind: "live", href: "https://abbaystock.com" }],
+    caseStudy: "abay-suite",
+  },
+  {
+    slug: "beleqet-pay",
+    name: "Beleqet Pay",
+    layout: "card",
+    description:
+      "A payment platform that combines checkout, an API and a ledger, connecting Beleqet products to Telebirr, CBE Birr and Chapa.",
+    stack: ["Next.js", "NestJS", "PostgreSQL"],
+    platforms: ["web", "android"],
+    links: [{ kind: "live", href: "https://beleqetpay.com" }],
+    caseStudy: "beleqet",
+  },
+  {
+    slug: "restoran",
+    name: "Restoran",
+    layout: "card",
+    description:
+      "A restaurant app where customers browse the menu, order, pay with PayPal and leave reviews, with an admin panel and automated deployment through GitHub Actions.",
+    stack: ["Laravel", "PHP", "MySQL"],
+    platforms: ["web"],
+    links: [
+      { kind: "live", href: "https://myre.page.gd" },
+      { kind: "github", href: "https://github.com/ahmeddin12/Restoran" },
+    ],
+    caseStudy: "restoran",
+  },
+  {
+    slug: "signalist",
+    name: "Signalist",
+    layout: "compact",
+    badge: "learning project",
+    description:
+      "A stock tracker with watchlists and price alerts, built as a learning project to practise Next.js and background workflows with Inngest.",
+    stack: ["Next.js", "TypeScript", "Inngest"],
+    platforms: ["web"],
     links: [
       {
+        kind: "live",
+        href: "https://signalist-stock-tracker-app-swart.vercel.app",
+      },
+      {
         kind: "github",
-        label: "GitHub",
-        href: "https://github.com/ahmeddin12/birr-rail",
+        href: "https://github.com/ahmeddin12/Signalist-stock_tracker_app",
       },
     ],
-    highlights: [
-      "Idempotent payment creation, signature-verified webhooks with a state machine that blocks backward transitions, and a transactional outbox with retries and backoff.",
-      "Append-only double-entry ledger enforced by a database trigger, with money stored as integer santim.",
-      "1,390+ automated tests (735 end-to-end, 656 unit) against real Postgres, plus load, chaos and backup-restore tests.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Case studies: page header data. Bodies are in projects/<slug>.mdx.  */
+/* ------------------------------------------------------------------ */
+
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: "abay-suite",
+    name: "Abay Suite",
+    summary:
+      "Multi-tenant SaaS and e-commerce products built in a team at Meri Technologies, in a Turborepo monorepo with Next.js and NestJS.",
+    stack: ["Next.js", "NestJS", "Turborepo"],
+    badge: "team project",
+    context: "Meri Technologies · Full stack developer",
+    notice:
+      "Team project. I worked on these products as part of a team at Meri Technologies; this page covers public, user-facing features and my part in them.",
+    links: [
+      { kind: "live", label: "AbayMart", href: "https://abbaymart.com" },
+      { kind: "live", label: "Abay Stock", href: "https://abbaystock.com" },
+      {
+        kind: "live",
+        label: "Andromeda Properties",
+        href: "https://andromedapropertiesplc.com",
+      },
     ],
   },
   {
@@ -263,8 +421,6 @@ export const projects: Project[] = [
       "Expo",
       "Telegram Bot API",
     ],
-    featured: true,
-    hasCaseStudy: true,
     badge: "company work",
     context: "Super SGS Trading · Technical lead",
     notice:
@@ -278,89 +434,22 @@ export const projects: Project[] = [
       },
       { kind: "live", label: "Beleqet Pay", href: "https://beleqetpay.com" },
     ],
-    highlights: [
-      "Freelance marketplace on [Beleqet Jobs](https://beleqetjobs.com), with 7,000+ users and 12,000+ job listings: employers compare bids, freelancers work under escrow-protected contracts, and funds reach their wallet after a 3-day hold.",
-      "Telegram: post jobs from the Jobs bot, save jobs and post step by step in the Mini App, and get application updates in the bot.",
-      'Career tools: CV Maker, Resume Brain (fills in contact details and skills from an uploaded CV) and "Jobs for you" matches with the reason for each.',
-    ],
   },
   {
-    slug: "abay-suite",
-    name: "Abay Suite",
+    slug: "birr-rail",
+    name: "Birr Rail",
     summary:
-      "Multi-tenant SaaS and e-commerce products built in a team at Meri Technologies, in a Turborepo monorepo with Next.js and NestJS.",
-    stack: ["Next.js", "NestJS", "Turborepo"],
-    featured: true,
-    hasCaseStudy: true,
-    badge: "team project",
-    context: "Meri Technologies · Full stack developer",
+      "Payment orchestration platform for Ethiopian providers: merchants integrate once through one API for payments, webhooks, a double-entry ledger and reconciliation.",
+    stack: ["NestJS", "Next.js", "PostgreSQL", "Prisma", "Docker"],
+    badge: "sandbox only",
+    context: "Personal project · never moves real money",
     notice:
-      "Team project. I worked on these products as part of a team at Meri Technologies; this page covers public, user-facing features and my part in them.",
-    links: [
-      { kind: "live", label: "AbayMart", href: "https://abbaymart.com" },
-      { kind: "live", label: "Abay Stock", href: "https://abbaystock.com" },
-      {
-        kind: "live",
-        label: "Andromeda Properties",
-        href: "https://andromedapropertiesplc.com",
-      },
-    ],
-    highlights: [
-      "[AbayMart](https://abbaymart.com): multi-vendor marketplace with verified vendors, 10+ product categories, Telebirr and cash-on-delivery payments, and Android and iOS apps.",
-      "[Abay Stock](https://abbaystock.com): multi-store SaaS platform for inventory and stock management.",
-      "[Andromeda Properties](https://andromedapropertiesplc.com): real estate platform with search by location, type and price, a map view, and English, Amharic and Arabic support.",
-    ],
-  },
-  {
-    slug: "navora",
-    name: "Navora",
-    summary:
-      "Trip planner with GitHub sign-in, destinations you reorder by drag-and-drop on an interactive OpenStreetMap map, and image uploads.",
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Prisma",
-      "Auth.js",
-      "Leaflet",
-      "dnd-kit",
-      "UploadThing",
-    ],
-    featured: false,
-    hasCaseStudy: false,
+      "Sandbox-only portfolio project. It never moves real money; live use would need provider approval and regulatory review.",
     links: [
       {
         kind: "github",
         label: "GitHub",
-        href: "https://github.com/ahmeddin12/navora",
-      },
-    ],
-  },
-  {
-    slug: "school-management-system",
-    name: "School Management System",
-    summary:
-      "Dashboards for admins, teachers and students: accounts, subjects, enrollment, grades, configurable grading rules, role-targeted notifications and charts.",
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Prisma",
-      "NextAuth.js",
-      "Recharts",
-    ],
-    featured: false,
-    hasCaseStudy: false,
-    links: [
-      {
-        kind: "github",
-        label: "GitHub",
-        href: "https://github.com/ahmeddin12/school-management-system",
-      },
-      {
-        kind: "live",
-        label: "Live",
-        href: "https://school-management-system-navy-ten.vercel.app",
+        href: "https://github.com/ahmeddin12/birr-rail",
       },
     ],
   },
@@ -370,36 +459,12 @@ export const projects: Project[] = [
     summary:
       "Restaurant web app with menu browsing, cart, PayPal checkout, ratings and reviews, plus a separate admin panel for foods, orders and payments.",
     stack: ["Laravel 10", "PHP 8", "MySQL", "Bootstrap", "GitHub Actions"],
-    featured: false,
-    hasCaseStudy: true,
     links: [
+      { kind: "live", label: "Live site", href: "https://myre.page.gd" },
       {
         kind: "github",
         label: "GitHub",
         href: "https://github.com/ahmeddin12/Restoran",
-      },
-      { kind: "live", label: "Live", href: "https://myre.page.gd" },
-    ],
-  },
-  {
-    slug: "signalist",
-    name: "Signalist",
-    summary:
-      "Stock market app with price tracking, alerts and watchlists, using Inngest workflows and AI (Gemini) features.",
-    stack: ["Next.js", "TypeScript", "Inngest", "Gemini", "Nodemailer"],
-    featured: false,
-    hasCaseStudy: false,
-    badge: "learning project",
-    links: [
-      {
-        kind: "github",
-        label: "GitHub",
-        href: "https://github.com/ahmeddin12/Signalist-stock_tracker_app",
-      },
-      {
-        kind: "live",
-        label: "Live",
-        href: "https://signalist-stock-tracker-app-swart.vercel.app",
       },
     ],
   },

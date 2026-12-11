@@ -1,51 +1,20 @@
-import {
-  Braces,
-  Code2,
-  Database,
-  type LucideIcon,
-  Monitor,
-  Plug,
-  Server,
-  Wrench,
-} from "lucide-react";
-import { FlagTagList } from "@/components/ui/flag-tag";
 import { Section } from "@/components/ui/section";
+import { TechChipList } from "@/components/ui/tech";
 import { skillGroups } from "@/content/data";
-
-// Icon per skill group id; new groups fall back to a generic icon.
-const groupIcons: Record<string, LucideIcon> = {
-  languages: Code2,
-  frontend: Monitor,
-  backend: Server,
-  databases: Database,
-  devops: Wrench,
-  integrations: Plug,
-};
 
 export function Skills() {
   return (
-    <Section id="skills" command="cat skills.json" title="Skills">
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {skillGroups.map((group) => {
-          const Icon = groupIcons[group.id] ?? Braces;
-          return (
-            <li
-              key={group.id}
-              className="rounded-xl border border-border bg-surface p-5 sm:p-6"
-            >
-              <h3 className="flex items-center gap-3 text-base text-text">
-                <span
-                  aria-hidden="true"
-                  className="inline-flex size-8 items-center justify-center rounded-md bg-accent-dim text-accent"
-                >
-                  <Icon size={16} />
-                </span>
-                {group.title}
-              </h3>
-              <FlagTagList labels={group.items} className="mt-5" />
-            </li>
-          );
-        })}
+    <Section id="skills" title="Skills">
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {skillGroups.map((group) => (
+          <li
+            key={group.id}
+            className="rounded-2xl border border-border bg-surface p-5 sm:p-6"
+          >
+            <h3 className="text-base text-text">{group.title}</h3>
+            <TechChipList names={group.items} className="mt-4" />
+          </li>
+        ))}
       </ul>
     </Section>
   );

@@ -15,18 +15,21 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 | 5     | `9c9d5cd` | Contact form: Server Action + Resend, shared zod validation (browser and server), honeypot, 5/hour/IP in-memory rate limit, terminal-style status line, works without JavaScript                |
 | 6     | `1a5d546` | Scroll reveals (framer-motion, once), custom 404, sitemap, robots, JSON-LD Person, Open Graph/Twitter metadata with generated terminal-style social images, accessibility and responsive pass   |
 | 7     | `96537ec` | Final checks: full axe-core report (0 violations), Lighthouse mobile runs, `zod/mini` and lazy framer-motion features to cut client JS, case-study layout-shift fix, Deploy to Vercel checklist |
-| 7b    | (latest)  | Final case-study answers: all `<Todo>` markers resolved; Birr Rail load-test story and results table (`<DataTable>`); Beleqet stack confirmed, no screenshots for now                           |
+| 7b    | `2528b7e` | Final case-study answers: all `<Todo>` markers resolved; Birr Rail load-test story and results table (`<DataTable>`); Beleqet stack confirmed, no screenshots for now                           |
+| 8     | (latest)  | Final redesign: shell-prompt style removed, numbered section labels, new hero/About/Skills (icon chips)/Experience, "Selected work" with 9 projects, browser-framed covers, new social images   |
 
 ## Key decisions
 
-- **Stack**: Next.js 16.5 (App Router, `cacheComponents` + `partialPrefetching` on), React 19, Tailwind 4 (tokens in `globals.css`), `@next/mdx`, lucide-react, framer-motion, zod, Resend. Approved extras: `@mdx-js/loader`, `@mdx-js/react`, `@types/mdx`, `prettier-plugin-tailwindcss`. Ask before adding anything else.
+- **Stack**: Next.js 16.5 (App Router, `cacheComponents` + `partialPrefetching` on), React 19, Tailwind 4 (tokens in `globals.css`), `@next/mdx`, lucide-react, framer-motion, zod, Resend. Approved extras: `@mdx-js/loader`, `@mdx-js/react`, `@types/mdx`, `prettier-plugin-tailwindcss`, `react-icons` (Simple Icons only, `react-icons/si`). Ask before adding anything else.
 - **Content rules**: only facts from the brief. Anything missing is a visible `<Todo>`. Company work (Beleqet, Abay) stays at product level: no internal architecture, schemas or security details. Abay is marked as a team project, Birr Rail as sandbox-only, Signalist as a learning project. Never mention team sizes.
-- **Signalist has no case study** (removed at Ahmed's request); it is a "More projects" card with the "learning project" badge.
+- **Signalist has no case study** (removed at Ahmed's request); it is a compact card (no screenshot) with the "learning project" badge.
+- **Selected work** (final redesign brief): 9 projects in a fixed order with Ahmed's exact text. No company names or role lines in the Work section (Experience and case studies cover that), no "closed testing" anywhere. Navora and School Management System were removed. Several projects share a case study (`caseStudy: "abay-suite"` etc.).
 - **No project filter tabs** and no category field on projects.
-- **Hero typing is pure CSS** (`.typed`, `.reveal`, `.cursor` in `globals.css`). Output is hidden with `visibility`, not `opacity`, so Chrome counts the h1 for LCP. Reduced motion shows everything immediately.
-- **Case study header data** (title, summary, stack, links, badge, notice) comes from `data.ts`. The MDX holds only the body.
+- **No terminal styling** except the contact form's window card (three dots). Sections use numbered labels from `navLinks` (`01 · About`). The hero is plain server-rendered text (no typing), with one blinking cursor after the headline.
+- **Case study header data** (title, summary, stack, links, badge, notice) comes from `caseStudies` in `data.ts`. The MDX holds only the body.
 - **Contact form**: `src/app/actions/contact.ts` (Server Action) uses `src/lib/validation.ts` (zod, shared with the browser), `src/lib/rate-limit.ts` and `src/lib/email.ts` (Resend). `--danger` (#f87171) was added to the palette for form errors only.
-- **Screenshots**: `<Screenshot>` checks `public/` at build time and shows a labelled placeholder until the file exists.
+- **Screenshots**: `<Screenshot>` checks `public/` at build time and shows a labelled placeholder until the file exists. Project covers (`cover.*`, optional `mobile.*`) work the same way: a styled placeholder until the file exists, never a broken image.
+- **Icons**: one map from skill/stack name to icon and hover colour in `src/components/ui/tech.tsx`. Brand colours under 3:1 contrast on the chip background use amber instead.
 - Commit after every phase.
 
 ## Gotchas found along the way
@@ -41,6 +44,9 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 - Social images use TTF fonts from `src/assets/fonts` (next/og can't read woff2). The page title template doesn't apply to `og:title`, so case studies set it in full.
 - Headless Chrome needs focus emulation for `:focus` styles to apply in screenshots and tests.
 - Case-study pages await `params` at the top (no `<Suspense>`): with a boundary, the content was swapped in after first paint on slow phones and pushed the footer down (CLS 0.28).
+- Simple Icons has no LinkedIn, AWS or Inngest logos (removed at the brands' request), so LinkedIn stays an inline SVG and AWS S3 / Inngest use lucide icons.
+- Repeating brand-logo SVG paths inline made the home HTML 615 KB. Logos are now defined once per page as an SVG sprite (`<IconSprite>` in `page.tsx` and the case-study page) and chips use `<use>`: 443 KB (84 KB gzipped). A new chip on another page needs its icons in that page's sprite.
+- Restoran's host (InfinityFree) served an error page to the headless capture browser, so it has no cover yet.
 - Local Lighthouse Performance scores are unreliable on this machine: its CPU benchmark (`benchmarkIndex`) varied between 420 and 1069 between runs and Lighthouse warned that the host is slower than expected. Use PageSpeed Insights on the deployed site.
 
 ## Final check results (phase 7)
@@ -56,18 +62,29 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 
   CLS is 0 everywhere. The host benchmarked at 500–800 during these runs (below the range Lighthouse's calibration assumes), so Performance must be confirmed with PageSpeed Insights after deploying. If home is still below 95 there, the next lever is replacing the framer-motion scroll reveals with CSS (the brief asks for framer-motion, so that needs Ahmed's OK).
 
+## Final redesign checks
+
+- **Lint, typecheck, build, Prettier**: pass. No horizontal overflow at 360, 768 or 1280px.
+- **axe-core 4.10** (WCAG 2.0/2.1/2.2 A and AA + best practices): **0 violations** on home (360, 768, 1280px), Birr Rail, Abay Suite (360px) and the 404. "Needs review": 2–3 text elements over the soft amber gradients (hero label, cover placeholder); amber or light text on near-black, well above 4.5:1.
+- **Lighthouse 13.8, mobile, local**: home 73–74 (default 4× CPU) and 92–93 (calibrated 2× CPU), up from 65–70 / 85–86 in phase 7; Birr Rail 79–84. Accessibility, Best Practices and SEO 100, CLS 0, LCP 1.4–1.8 s. Most remaining time is React hydration on a slow host (benchmark 490–590). Confirm with PageSpeed Insights after deploying.
+- Reduced motion: no cursor blink, no screenshot lift/tilt, no photo colour transition. Keyboard focus on the photo shows full colour.
+
 ## Needed from Ahmed
 
 ### Must-have before going live
 
 - [x] **CV**: `public/cv/Ahmed_Mahmud_CV.pdf` added; all Download CV buttons verified
 - [x] **Photo**: `public/images/ahmed.jpg` added (800×1000)
-- [ ] **Card summaries** in `data.ts` reviewed
+- [x] **Card text**: replaced with the exact text from the final update
+- [x] **Approve the project covers** (captured from the public homepages; Birr Rail uses your own `cover.png`)
+- [ ] **Restoran cover**: https://myre.page.gd showed an "htaccess" error page to the capture browser. Check it in your browser; if it works, add `public/images/projects/restoran/cover.webp` (1440×900 at 2×), otherwise the card keeps its placeholder
 - [ ] **Resend**: an API key, and `CONTACT_TO_EMAIL` set to the email the Resend account uses (until a domain is verified)
 - [ ] **Vercel env vars**: `SITE_URL`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, then redeploy (see README, "Deploy to Vercel")
 - [ ] **After deploying**: the live-site checklist in the README, including PageSpeed Insights (mobile)
 
 ### Nice-to-have later
+
+- [ ] **Phone screenshots** for the covers: `public/images/projects/<slug>/mobile.webp` (portrait, about 9:19) for abaymart, beleqet-jobs, birr-rail, beleqet-bazar, andromeda, abay-stock, beleqet-pay, restoran. Each appears in a phone frame over its cover.
 
 - [ ] **Beleqet screenshots**: none for now. To add later, put a `## Screenshots` section back in `beleqet.mdx`.
 - [ ] **Screenshots** in `public/images/projects/<slug>/` (PNG, JPG or WebP; desktop 1600×1000, phone 1080×2340):

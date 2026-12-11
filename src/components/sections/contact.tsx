@@ -5,22 +5,16 @@ import { SocialIcon } from "@/components/ui/social-icon";
 import { socialLinks } from "@/content/data";
 import { isExternal } from "@/lib/utils";
 
-// Email first: it's the most direct way to reach Ahmed.
-const order = ["email", "linkedin", "github"];
-const directLinks = [...socialLinks].sort(
-  (a, b) => order.indexOf(a.icon) - order.indexOf(b.icon),
-);
-
 export function Contact() {
   return (
-    <Section id="contact" command="./contact.sh" title="Contact">
+    <Section id="contact" title="Get in touch">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <p className="max-w-measure text-lg text-text">
             Have a project or a role in mind? Let&apos;s talk.
           </p>
-          <ul className="mt-8 space-y-3">
-            {directLinks.map((link) => {
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            {socialLinks.map((link) => {
               const external = isExternal(link.href);
               return (
                 <li key={link.label}>
@@ -55,7 +49,7 @@ export function Contact() {
         </div>
 
         <div className="lg:col-span-7">
-          <TerminalWindow title="contact.sh" bodyClassName="p-5 sm:p-8">
+          <TerminalWindow title="New message" bodyClassName="p-5 sm:p-8">
             <ContactForm />
           </TerminalWindow>
         </div>

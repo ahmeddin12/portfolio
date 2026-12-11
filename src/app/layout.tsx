@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     default: title,
     template: `%s · ${profile.name}`,
   },
-  description: profile.tagline,
+  description: profile.description,
   applicationName: profile.name,
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
@@ -39,12 +39,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     title,
-    description: profile.tagline,
+    description: profile.description,
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description: profile.tagline,
+    description: profile.description,
   },
 };
 

@@ -79,7 +79,7 @@ const components: MDXComponents = {
     <p className="mt-4 max-w-measure text-text">{children}</p>
   ),
   ul: ({ children }) => (
-    <ul className="mt-4 max-w-measure list-['+__'] space-y-2 pl-6 marker:font-mono marker:text-accent">
+    <ul className="mt-4 max-w-measure list-disc space-y-2 pl-6 marker:text-accent">
       {children}
     </ul>
   ),

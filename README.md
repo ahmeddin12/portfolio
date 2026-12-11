@@ -1,6 +1,6 @@
 # Ahmed Mahmud · Portfolio
 
-Personal portfolio with a terminal theme. Built with Next.js (App Router), TypeScript, Tailwind CSS, MDX and Resend.
+Personal portfolio: dark theme with an amber accent. Built with Next.js (App Router), TypeScript, Tailwind CSS, MDX and Resend.
 
 ## Getting started
 
@@ -51,12 +51,12 @@ src/
     contact/           contact form (client component)
     layout/            site nav and footer
     mdx/               components usable inside case studies (Todo, Screenshot, Diagram)
-    projects/          project cards and case-study header/nav
+    projects/          Selected work rows/cards, screenshot frames, case-study header/nav
     sections/          home page sections
-    terminal/          terminal UI pieces (prompt, window, cursor)
-    ui/                generic building blocks (buttons, sections, tags, icons, Reveal)
+    terminal/          window card (contact form only) and blinking cursor
+    ui/                generic building blocks (buttons, sections, tech chips, icons, Reveal)
   content/
-    data.ts            ALL site copy: profile, links, skills, experience, projects
+    data.ts            ALL site copy: profile, links, skills, experience, projects, case studies
     projects/*.mdx     case study bodies, one file per slug
     types.ts           shapes for data.ts
   lib/                 helpers (validation, email, rate limit, OG images, JSON-LD, utils)
@@ -64,7 +64,7 @@ src/
 public/
   cv/                  put Ahmed_Mahmud_CV.pdf here
   images/              photo (ahmed.jpg)
-  images/projects/     screenshots, one folder per case study
+  images/projects/     project covers (one folder per project) and case-study screenshots
 ```
 
 ## Editing content
@@ -73,14 +73,14 @@ All text lives in [`src/content/data.ts`](src/content/data.ts). Components only 
 
 - Inline links in experience bullets and project highlights use markdown syntax: `Built [Beleqet Pay](https://beleqetpay.com), a payment rail`. They open in a new tab.
 - Design tokens (colours, fonts, widths) are CSS variables at the top of [`src/app/globals.css`](src/app/globals.css).
-- Photo: replace the placeholder at `public/images/ahmed.jpg` with your own (same filename). A 4:5 portrait of at least 800×1000px works best; it is cropped to fill the frame.
-- Skill and stack tags are shown as CLI flags automatically (`Next.js` → `--nextjs`); write the normal name in `data.ts`.
-- Experience: add or edit roles in `experience` (newest first). The commit hashes are generated from the company name and start date.
-- Projects: `featured: true` shows a large card with its `highlights`; the rest go in the "More projects" grid. Only the `links` you list are shown. `hasCaseStudy: true` adds a "Read case study →" link to `/projects/<slug>`.
+- Photo: `public/images/ahmed.jpg`. A 4:5 portrait of at least 800×1000px works best; it is cropped to fill the frame. The warm grayscale look is CSS only (full colour on hover/focus), so keep the original colour photo.
+- Skills and project stacks are chips with icons. Icons and hover colours are mapped by name in [`src/components/ui/tech.tsx`](src/components/ui/tech.tsx); a name that isn't there gets a generic icon, so add new skills to that map too.
+- Experience: add or edit roles in `experience` (newest first).
+- Selected work: `projects` is shown in order. `layout: "flagship"` gives a large alternating row with `highlights`; `"card"` a grid card with a screenshot; `"compact"` a grid card without one. `platforms` adds the Web / Android / iOS / Telegram badges. Only the `links` you list are shown ("Live site ↗", "GitHub ↗"), and `caseStudy: "<slug>"` adds "Case study →". Several projects can share one case study.
 
 ## Adding a case study
 
-1. In `data.ts`, set `hasCaseStudy: true` on the project. Its title, summary, stack, links, `badge` and `notice` (the highlighted note at the top) all come from there.
+1. In `data.ts`, add an entry to `caseStudies`. Its title, summary, stack, links, `badge`, `context` and `notice` (the highlighted note at the top) all come from there. Point projects at it with `caseStudy: "<slug>"`.
 2. Create `src/content/projects/<slug>.mdx` with the same slug. Copy an existing file for the section structure: Overview, My role, The problem, Architecture, Key features, Challenges & solutions, Results, Screenshots.
 3. Inside MDX you can use, without importing:
    - `<Todo>…</Todo>`: a visible placeholder for something still to write. Remove them all before launch (`grep -rn "<Todo>" src/content`).
@@ -91,19 +91,25 @@ All text lives in [`src/content/data.ts`](src/content/data.ts). Components only 
 
 ### Screenshots
 
-Put files in `public/images/projects/<slug>/` using the names the placeholders show. Desktop screenshots: **1600×1000** (16:10). Phone screenshots: **1080×2340**. PNG, JPG or WebP all work with the same base name. Rebuild to pick up new files.
+**Project covers** (Selected work): `public/images/projects/<slug>/cover.webp`, using the project's `slug` from `data.ts`. Capture the public homepage at 1440×900 with 2× pixel density (2880×1800, 16:10). Covers sit in a browser frame showing the live site's domain, cropped from the top. Without a cover, a styled placeholder with the product name is shown instead.
+
+**Optional phone shot**: add `public/images/projects/<slug>/mobile.webp` (a portrait phone screenshot, about 9:19) and it appears in a phone frame overlapping the cover's bottom-right corner.
+
+**Case-study screenshots**: put files in `public/images/projects/<slug>/` (the case study's slug) using the names the placeholders show. Desktop: **1600×1000** (16:10). Phone: **1080×2340**.
+
+PNG, JPG or WebP all work with the same base name. Rebuild to pick up new files.
 
 ## SEO and sharing
 
 - **Set `SITE_URL`** in production. Canonical URLs, the sitemap, `robots.txt` and social image URLs are all built from it.
-- **Social images** (Open Graph and Twitter/X cards) are generated at build time as 1200×630 terminal windows: one for the site (`src/app/opengraph-image.tsx`) and one per case study (`src/app/projects/[slug]/opengraph-image.tsx`). The shared design is in `src/lib/og.tsx`. They update automatically from `data.ts`.
+- **Social images** (Open Graph and Twitter/X cards) are generated at build time as 1200×630 cards in the site's palette: one for the site (`src/app/opengraph-image.tsx`) and one per case study (`src/app/projects/[slug]/opengraph-image.tsx`). The shared design is in `src/lib/og.tsx`. They update automatically from `data.ts`.
 - **Structured data**: the home page includes a schema.org `Person` (JSON-LD) built from `data.ts` in `src/lib/json-ld.ts`.
 - `/sitemap.xml` lists the home page and every case study; `/robots.txt` allows everything.
 
 ## Motion and accessibility
 
-- Home sections fade up once as they scroll into view (`src/components/ui/reveal.tsx`, framer-motion). The hero typing effect is pure CSS.
-- With `prefers-reduced-motion`, all animation is skipped and content shows immediately. Without JavaScript, content is never hidden either.
+- Home sections fade up once as they scroll into view (`src/components/ui/reveal.tsx`, framer-motion). The hero renders immediately, with only a blinking cursor.
+- With `prefers-reduced-motion`, all animation is skipped and content shows immediately: no cursor blink, no screenshot lift or tilt, no photo colour transition. Without JavaScript, content is never hidden either.
 - Keyboard: a "Skip to content" link appears on the first Tab, every interactive element has an amber focus ring, and the mobile menu traps focus and closes with Escape.
 
 ## Deploy to Vercel
@@ -137,13 +143,13 @@ Under **Settings → Environment Variables**, add these for **Production** (and 
 
 ### 4. Check the live site
 
-- [ ] Home page loads; the hero types `whoami`; nav links scroll to each section.
+- [ ] Home page loads with the name and headline straight away; nav links scroll to each section.
 - [ ] On a phone: the menu opens full screen and closes after choosing a section.
 - [ ] **Download CV** opens the PDF.
-- [ ] Every "Read case study" link opens its page, and "back to projects" returns.
-- [ ] `/does-not-exist` shows the terminal-style 404.
+- [ ] Every "Case study →" link opens its page, and "Back to selected work" returns.
+- [ ] `/does-not-exist` shows the 404 page.
 - [ ] `/sitemap.xml` and `/robots.txt` show your live domain, not `localhost`.
-- [ ] Social preview: paste the URL into [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/); the terminal-style image appears.
+- [ ] Social preview: paste the URL into [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/); the branded image appears.
 - [ ] Contact form: send yourself a test message. It should arrive with the sender as Reply-To. If it doesn't, open the project's **Logs** in Vercel and look for lines starting with `[contact]`.
 - [ ] Performance: run [PageSpeed Insights](https://pagespeed.web.dev/) on the home page and one case study (mobile).
 
@@ -153,6 +159,7 @@ Add the domain in Vercel (**Settings → Domains**), set `SITE_URL` to it and re
 
 ## Performance
 
-- Pages are prerendered static HTML; the hero typing effect needs no JavaScript.
+- Pages are prerendered static HTML; the hero needs no JavaScript.
+- Brand logos are defined once per page as an SVG sprite (`src/components/ui/icon-sprite.tsx`) and reused by every chip, instead of repeating large SVG paths.
 - Client JavaScript is limited to the nav, the contact form (validated with `zod/mini`) and the scroll reveals (framer-motion features load lazily).
 - Measure on the deployed site with [PageSpeed Insights](https://pagespeed.web.dev/). Local Lighthouse scores depend heavily on the machine's CPU: Lighthouse warns when the host is slower than it expects, and its docs explain [calibrating the CPU slowdown](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md#calibrating-the-cpu-slowdown).

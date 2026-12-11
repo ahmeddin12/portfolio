@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Design tokens: terminal theme, amber accent, dark mode only.
+   Design tokens: dark theme, amber accent, dark mode only.
    Edit colours here; Tailwind utilities (bg-surface, text-accent, ...)
    are generated from the @theme block below.
 ------------------------------------------------------------------- */
@@ -145,69 +145,48 @@
 }
 
 @layer components {
-  /*
-   * Hero typing effect. Pure CSS so it starts on first paint with no JS.
-   * `--chars` is the command length; monospace makes 1ch = one character.
-   */
-  .typed {
-    display: inline-block;
-    overflow: hidden;
-    white-space: nowrap;
-    vertical-align: bottom;
-    width: calc(var(--chars) * 1ch);
-    animation: type var(--type-duration) steps(var(--chars), end)
-      var(--type-delay) both;
-  }
-
-  /*
-   * Output that prints once typing finishes. Like a real terminal it appears
-   * instantly (no fade); `--delay` sets when each line prints.
-   * Uses visibility, not opacity: Chrome ignores text first painted at
-   * opacity 0 for LCP, but text that was never painted counts when it appears.
-   */
-  .reveal {
-    animation: reveal 1ms steps(1, end) var(--delay, 0ms) both;
-  }
-
+  /* Blinking block cursor after the hero headline (and in the contact form). */
   .cursor {
     display: inline-block;
-    width: 0.6em;
-    height: 1.15em;
+    width: 0.55em;
+    height: 1.1em;
     margin-left: 0.2em;
-    vertical-align: -0.2em;
+    vertical-align: -0.18em;
     background-color: var(--accent);
     animation: blink 1.05s steps(1, end) infinite;
   }
 
-  /* A cursor that disappears at `--off-at`, when the next prompt takes over. */
-  .cursor-handoff {
-    animation:
-      blink 1.05s steps(1, end) infinite,
-      cursor-off 1ms linear var(--off-at) forwards;
+  /*
+   * Flagship screenshots lean slightly toward their text on desktop and
+   * straighten on hover. Flat on smaller screens and with reduced motion.
+   */
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .lean-right {
+      transform: perspective(1600px) rotateY(4deg);
+    }
+
+    .lean-left {
+      transform: perspective(1600px) rotateY(-4deg);
+    }
+
+    .group\/project:hover :is(.lean-right, .lean-left) {
+      transform: perspective(1600px) rotateY(0deg);
+    }
   }
 }
 
-@keyframes type {
-  from {
-    width: 0;
-  }
-}
-
-@keyframes reveal {
-  from {
-    visibility: hidden;
-  }
+/* Faint dot pattern for the photo and screenshot stages. */
+@utility bg-dot-grid {
+  background-image: radial-gradient(
+    rgb(255 255 255 / 0.1) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
 }
 
 @keyframes blink {
   50% {
     opacity: 0;
-  }
-}
-
-@keyframes cursor-off {
-  to {
-    visibility: hidden;
   }
 }
 

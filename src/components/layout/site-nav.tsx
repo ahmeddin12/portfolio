@@ -4,7 +4,6 @@ import { Download, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { Prompt } from "@/components/terminal/prompt";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { SocialLinks } from "@/components/ui/social-links";
@@ -105,9 +104,9 @@ export function SiteNav() {
             href="/"
             onClick={close}
             aria-label={`${profile.name}, home`}
-            className="font-mono text-base font-semibold text-text transition-colors hover:text-accent-hover"
+            className="font-mono text-lg font-semibold text-accent transition-colors hover:text-accent-hover"
           >
-            <span className="text-accent">~</span>/ahmed
+            Ahmed
           </Link>
 
           <nav aria-label="Main" className="hidden md:block">
@@ -175,10 +174,7 @@ export function SiteNav() {
         className="fixed inset-x-0 top-(--nav-height) bottom-0 z-40 animate-menu-in overflow-y-auto bg-bg md:hidden"
       >
         <Container className="flex min-h-full flex-col py-8">
-          <p className="text-sm">
-            <Prompt command="ls ~/sections" />
-          </p>
-          <nav aria-label="Mobile" className="mt-6">
+          <nav aria-label="Mobile">
             <ul className="divide-y divide-border border-y border-border">
               {navLinks.map((link, index) => (
                 <li key={link.id}>
@@ -187,17 +183,12 @@ export function SiteNav() {
                     isHome={isHome}
                     onClick={close}
                     aria-current={activeId === link.id ? "true" : undefined}
-                    className="group flex items-baseline gap-4 py-4 font-mono text-2xl text-text transition-colors hover:text-accent aria-[current]:text-accent"
+                    className="flex items-baseline gap-4 py-4 font-mono text-2xl text-text transition-colors hover:text-accent aria-[current]:text-accent"
                   >
-                    <span className="text-sm text-muted">
+                    <span className="text-sm text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span>
-                      <span className="text-muted group-hover:text-accent">
-                        ./
-                      </span>
-                      {link.label.toLowerCase()}
-                    </span>
+                    {link.label}
                   </SectionLink>
                 </li>
               ))}
@@ -215,10 +206,6 @@ export function SiteNav() {
           </ButtonLink>
 
           <SocialLinks className="mt-6" />
-
-          <p className="mt-auto pt-10 font-mono text-xs text-muted">
-            # press esc to close
-          </p>
         </Container>
       </div>
     </>

@@ -7,10 +7,9 @@ export const contentType = ogContentType;
 
 export default function Image() {
   return renderOgImage({
-    command: "whoami",
+    label: profile.role,
     title: profile.name,
-    subtitle: profile.role,
-    description: profile.tagline,
+    description: profile.description,
     footer: `${profile.availability} · ${profile.location}`,
     footerDot: true,
   });

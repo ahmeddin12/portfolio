@@ -10,7 +10,7 @@ export const personJsonLd = {
   "@type": "Person",
   name: profile.name,
   jobTitle: profile.role,
-  description: profile.tagline,
+  description: profile.description,
   url: siteUrl,
   image: `${siteUrl}${profile.photo.src}`,
   email: `mailto:${profile.email}`,
