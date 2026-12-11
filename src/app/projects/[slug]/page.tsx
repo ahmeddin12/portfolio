@@ -1,11 +1,8 @@
 import type { MDXContent } from "mdx/types";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { CaseStudyHeader } from "@/components/projects/case-study-header";
 import { CaseStudyNav } from "@/components/projects/case-study-nav";
-import { Cursor } from "@/components/terminal/cursor";
-import { Prompt } from "@/components/terminal/prompt";
 import { Container } from "@/components/ui/container";
 import { profile } from "@/content/data";
 import {
@@ -54,17 +51,11 @@ export async function generateMetadata({
   };
 }
 
-// Params are read inside <Suspense> so the route keeps a shared App Shell
-// (Partial Prefetching); known slugs still render fully at build time.
-export default function CaseStudyPage({ params }: CaseStudyPageProps) {
-  return (
-    <Suspense fallback={<CaseStudyLoading />}>
-      <CaseStudy params={params} />
-    </Suspense>
-  );
-}
-
-async function CaseStudy({ params }: CaseStudyPageProps) {
+// Params are awaited at the top, not inside <Suspense>: every case study is
+// prerendered, so the HTML arrives complete. With a Suspense boundary the
+// content was swapped in after first paint on slow phones, pushing the
+// footer down (layout shift). Unknown slugs also get a real 404 this way.
+export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const { slug } = await params;
   const project = getCaseStudy(slug);
   if (!project) notFound();
@@ -84,16 +75,5 @@ async function CaseStudy({ params }: CaseStudyPageProps) {
       </Container>
       <CaseStudyNav previous={previous} next={next} />
     </>
-  );
-}
-
-function CaseStudyLoading() {
-  return (
-    <Container className="py-24">
-      <p className="text-sm">
-        <Prompt command="cat README.md" />
-        <Cursor />
-      </p>
-    </Container>
   );
 }

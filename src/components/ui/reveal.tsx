@@ -1,7 +1,11 @@
 "use client";
 
-import { domAnimation, LazyMotion, m } from "framer-motion";
+import { LazyMotion, m } from "framer-motion";
 import type { ReactNode } from "react";
+
+// Animation features arrive in their own chunk, keeping the initial JS small.
+const loadFeatures = () =>
+  import("./reveal-features").then((module) => module.default);
 
 /**
  * Gentle fade-up the first time the content scrolls into view.
@@ -16,7 +20,7 @@ export function Reveal({
   className?: string;
 }) {
   return (
-    <LazyMotion features={domAnimation} strict>
+    <LazyMotion features={loadFeatures} strict>
       <m.div
         data-reveal=""
         className={className}

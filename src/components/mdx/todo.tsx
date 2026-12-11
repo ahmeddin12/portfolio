@@ -7,7 +7,12 @@ import type { ReactNode } from "react";
  */
 export function Todo({ children }: { children: ReactNode }) {
   return (
-    <aside className="my-6 flex max-w-measure gap-3 rounded-lg border border-dashed border-accent/60 bg-accent-dim px-4 py-3 text-sm">
+    // role="note", not <aside>: several asides on one page would be
+    // duplicate unlabelled landmarks.
+    <div
+      role="note"
+      className="my-6 flex max-w-measure gap-3 rounded-lg border border-dashed border-accent/60 bg-accent-dim px-4 py-3 text-sm"
+    >
       <PencilLine
         size={16}
         aria-hidden="true"
@@ -19,6 +24,6 @@ export function Todo({ children }: { children: ReactNode }) {
         </span>{" "}
         {children}
       </div>
-    </aside>
+    </div>
   );
 }

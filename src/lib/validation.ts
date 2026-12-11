@@ -1,23 +1,32 @@
-import { z } from "zod";
+// zod/mini: same rules as full zod, but tree-shakable, so the browser only
+// downloads the few validators this form uses (it runs client-side too).
+import * as z from "zod/mini";
 
 /** Contact form rules, shared by the browser (instant feedback) and the server (the real check). */
 export const contactSchema = z.object({
   name: z
     .string()
-    .trim()
-    .min(1, "Please enter your name.")
-    .min(2, "Your name needs at least 2 characters.")
-    .max(100, "Please keep your name under 100 characters."),
-  email: z.string().trim().pipe(z.email("Please enter a valid email address.")),
+    .check(
+      z.trim(),
+      z.minLength(1, "Please enter your name."),
+      z.minLength(2, "Your name needs at least 2 characters."),
+      z.maxLength(100, "Please keep your name under 100 characters."),
+    ),
+  email: z.pipe(
+    z.string().check(z.trim()),
+    z.email("Please enter a valid email address."),
+  ),
   message: z
     .string()
-    .trim()
-    .min(1, "Please write a message.")
-    .min(10, "Please write at least 10 characters.")
-    .max(5000, "Please keep your message under 5,000 characters."),
+    .check(
+      z.trim(),
+      z.minLength(1, "Please write a message."),
+      z.minLength(10, "Please write at least 10 characters."),
+      z.maxLength(5000, "Please keep your message under 5,000 characters."),
+    ),
 });
 
-export type ContactInput = z.infer<typeof contactSchema>;
+export type ContactInput = z.output<typeof contactSchema>;
 export type ContactField = keyof ContactInput;
 export type ContactFieldErrors = Partial<Record<ContactField, string>>;
 

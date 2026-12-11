@@ -104,3 +104,54 @@ Put files in `public/images/projects/<slug>/` using the names the placeholders s
 - Home sections fade up once as they scroll into view (`src/components/ui/reveal.tsx`, framer-motion). The hero typing effect is pure CSS.
 - With `prefers-reduced-motion`, all animation is skipped and content shows immediately. Without JavaScript, content is never hidden either.
 - Keyboard: a "Skip to content" link appears on the first Tab, every interactive element has an amber focus ring, and the mobile menu traps focus and closes with Escape.
+
+## Deploy to Vercel
+
+### 1. Push the code to GitHub
+
+Create an empty repository on GitHub, then:
+
+```bash
+git branch -M main          # optional: rename master to main
+git remote add origin https://github.com/ahmeddin12/<repo-name>.git
+git push -u origin main
+```
+
+### 2. Import the project
+
+In [Vercel](https://vercel.com/new), choose **Add New → Project** and import the repository. Vercel detects Next.js automatically; keep the default build settings.
+
+### 3. Environment variables
+
+Under **Settings → Environment Variables**, add these for **Production** (and Preview, if you use preview deployments):
+
+| Name                 | Value                                                                                   |
+| -------------------- | --------------------------------------------------------------------------------------- |
+| `SITE_URL`           | Your live URL, no trailing slash, e.g. `https://ahmed-mahmud.vercel.app`                |
+| `RESEND_API_KEY`     | Your key from [resend.com/api-keys](https://resend.com/api-keys)                        |
+| `CONTACT_TO_EMAIL`   | Your inbox. Until you verify a domain in Resend, use the email your Resend account uses |
+| `CONTACT_FROM_EMAIL` | Optional, only after verifying a domain in Resend                                       |
+
+`SITE_URL` is baked in at build time, so **redeploy after adding or changing it** (Deployments → ⋯ → Redeploy).
+
+### 4. Check the live site
+
+- [ ] Home page loads; the hero types `whoami`; nav links scroll to each section.
+- [ ] On a phone: the menu opens full screen and closes after choosing a section.
+- [ ] **Download CV** opens the PDF.
+- [ ] Every "Read case study" link opens its page, and "back to projects" returns.
+- [ ] `/does-not-exist` shows the terminal-style 404.
+- [ ] `/sitemap.xml` and `/robots.txt` show your live domain, not `localhost`.
+- [ ] Social preview: paste the URL into [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/); the terminal-style image appears.
+- [ ] Contact form: send yourself a test message. It should arrive with the sender as Reply-To. If it doesn't, open the project's **Logs** in Vercel and look for lines starting with `[contact]`.
+- [ ] Performance: run [PageSpeed Insights](https://pagespeed.web.dev/) on the home page and one case study (mobile).
+
+### Custom domain (later)
+
+Add the domain in Vercel (**Settings → Domains**), set `SITE_URL` to it and redeploy. To send mail from your own address, verify the domain in Resend and set `CONTACT_FROM_EMAIL`.
+
+## Performance
+
+- Pages are prerendered static HTML; the hero typing effect needs no JavaScript.
+- Client JavaScript is limited to the nav, the contact form (validated with `zod/mini`) and the scroll reveals (framer-motion features load lazily).
+- Measure on the deployed site with [PageSpeed Insights](https://pagespeed.web.dev/). Local Lighthouse scores depend heavily on the machine's CPU: Lighthouse warns when the host is slower than it expects, and its docs explain [calibrating the CPU slowdown](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md#calibrating-the-cpu-slowdown).
