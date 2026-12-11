@@ -86,4 +86,6 @@ export interface Project {
   context?: string;
   /** Key points shown on featured cards. Rich text. */
   highlights?: string[];
+  /** Prominent note at the top of the case study page. */
+  notice?: string;
 }

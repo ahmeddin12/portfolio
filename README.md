@@ -39,15 +39,21 @@ src/
   app/                 routes, layout, global styles, metadata files
   components/
     layout/            site nav and footer
-    terminal/          terminal UI pieces (prompt, windows, typing effect)
-    ui/                generic building blocks (buttons, sections, icons)
+    mdx/               components usable inside case studies (Todo, Screenshot, Diagram)
+    projects/          project cards and case-study header/nav
+    sections/          home page sections
+    terminal/          terminal UI pieces (prompt, window, cursor)
+    ui/                generic building blocks (buttons, sections, tags, icons)
   content/
     data.ts            ALL site copy: profile, links, skills, experience, projects
+    projects/*.mdx     case study bodies, one file per slug
     types.ts           shapes for data.ts
-  lib/                 helpers (utils, site URL, hooks)
+  lib/                 helpers (utils, site URL, project lookups, hooks)
+  mdx-components.tsx   typography and components for MDX
 public/
   cv/                  put Ahmed_Mahmud_CV.pdf here
-  images/              photo (ahmed.jpg) and project screenshots
+  images/              photo (ahmed.jpg)
+  images/projects/     screenshots, one folder per case study
 ```
 
 ## Editing content
@@ -60,3 +66,17 @@ All text lives in [`src/content/data.ts`](src/content/data.ts). Components only 
 - Skill and stack tags are shown as CLI flags automatically (`Next.js` → `--nextjs`); write the normal name in `data.ts`.
 - Experience: add or edit roles in `experience` (newest first). The commit hashes are generated from the company name and start date.
 - Projects: `featured: true` shows a large card with its `highlights`; the rest go in the "More projects" grid. Only the `links` you list are shown. `hasCaseStudy: true` adds a "Read case study →" link to `/projects/<slug>`.
+
+## Adding a case study
+
+1. In `data.ts`, set `hasCaseStudy: true` on the project. Its title, summary, stack, links, `badge` and `notice` (the highlighted note at the top) all come from there.
+2. Create `src/content/projects/<slug>.mdx` with the same slug. Copy an existing file for the section structure: Overview, My role, The problem, Architecture, Key features, Challenges & solutions, Results, Screenshots.
+3. Inside MDX you can use, without importing:
+   - `<Todo>…</Todo>`: a visible placeholder for something still to write. Remove them all before launch (`grep -rn "<Todo>" src/content`).
+   - `<Screenshot src="/images/projects/<slug>/name.png" alt="…" caption="…" />`: shows the image if the file exists, otherwise a labelled placeholder. Add `device="mobile"` for a phone screenshot.
+   - ``<Diagram title="file.txt" label="description for screen readers">{`…`}</Diagram>``: an ASCII diagram. Use plain ASCII (`+ - | v ^`), max ~43 characters wide so it fits phones.
+4. MDX files are excluded from Prettier (it breaks diagram spacing), so format them by hand.
+
+### Screenshots
+
+Put files in `public/images/projects/<slug>/` using the names the placeholders show. Desktop screenshots: **1600×1000** (16:10). Phone screenshots: **1080×2340**. PNG, JPG or WebP all work with the same base name. Rebuild to pick up new files.

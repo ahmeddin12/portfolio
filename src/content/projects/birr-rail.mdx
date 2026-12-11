@@ -1,0 +1,106 @@
+## Overview
+
+Birr Rail is a payment orchestration platform for Ethiopian payment providers. Merchants integrate once, through one API, and Birr Rail handles the rest: payment creation, status tracking, provider webhooks, merchant notifications, a double-entry ledger and reconciliation.
+
+It is a **sandbox-only portfolio project**. It never moves real money, and live use would need provider approval and regulatory review.
+
+## My role
+
+Birr Rail is my own open-source project.
+
+<Todo>Confirm whether you built Birr Rail on your own, and roughly when and over how long (for example "built solo over N months in 2026").</Todo>
+
+## The problem
+
+Without an orchestration layer, a merchant has to integrate each payment provider separately, and then deal with the hard parts itself: retried requests that could create duplicate payments, provider webhooks that arrive twice or out of order, notifications that must still be delivered when something is down, and an accurate record of where every birr is.
+
+<Todo>Confirm this problem statement, or rewrite it in your own words: what made you want to build Birr Rail?</Todo>
+
+## Architecture
+
+<Diagram
+  title="architecture.txt"
+  label="Merchants call the Birr Rail API to create payments and check status, and receive notifications back. Birr Rail, built with NestJS and zod, contains payments, refunds, webhooks, an outbox, an hourly reconciliation job and provider adapters for Chapa and a sandbox. It sends payment requests to providers and receives their webhooks."
+>{`
++- Merchants -----------------------------+
+| REST API + OpenAPI docs                 |
+| Merchant Console (Next.js)              |
++---------+----------------------^--------+
+          | create payment,      | notify
+          | check status         | merchant
++---------v----------------------+--------+
+| Birr Rail · NestJS · zod                |
+|  - payments   Idempotency-Key           |
+|  - refunds                              |
+|  - webhooks   signature + state machine |
+|  - outbox     retries with backoff      |
+|  - reconcile  hourly job                |
+|  - adapters   Chapa · Sandbox           |
++---------+----------------------^--------+
+          | payment              | provider
+          | requests             | webhooks
++---------v----------------------+--------+
+| Payment providers                       |
+| Chapa · Sandbox (simulates declines,    |
+| duplicate and out-of-order webhooks)    |
++-----------------------------------------+
+`}</Diagram>
+
+All state lives in PostgreSQL: payments, the outbox and the ledger. Instead of running a separate message broker, background work uses PostgreSQL's `FOR UPDATE SKIP LOCKED` together with leases. Requests are validated with zod, the API is documented with OpenAPI, and the whole stack runs with Docker Compose and Caddy.
+
+<Todo>Check the diagram against the real code. In particular: how the Merchant Console talks to the API, and what Caddy does in the setup.</Todo>
+
+## Key features
+
+- **Idempotent payment creation** with an `Idempotency-Key`, enforced by a database unique constraint.
+- **Signature-verified webhooks** and a payment state machine that blocks backward transitions.
+- **Transactional outbox** for merchant notifications, with retries and backoff.
+- **Append-only double-entry ledger**, enforced by a database trigger, with money stored as integer santim.
+- **Hourly reconciliation job** and **refunds**.
+- **Merchant Console** for merchants.
+- **Sandbox provider** that simulates declines, duplicate webhooks and out-of-order webhooks, plus a **Chapa adapter**.
+- **zod validation**, **OpenAPI docs**, **Docker Compose** and **Caddy**.
+
+## Challenges & solutions
+
+### Retried requests must never create a second payment
+
+Clients retry when a request times out, so the same payment can be requested more than once. Payment creation is idempotent: each request carries an `Idempotency-Key`, and a unique constraint in the database guarantees there is only ever one payment per key.
+
+### Webhooks can arrive twice or out of order
+
+Providers can deliver the same webhook more than once, or deliver an older event after a newer one. Every webhook's signature is verified, and payments move through a state machine that blocks backward transitions, so a late event cannot move a payment back to an earlier state. The sandbox provider simulates duplicate and out-of-order webhooks so these cases can be exercised on purpose.
+
+### The money must always add up
+
+Money movements are recorded in an append-only double-entry ledger. A database trigger enforces it, so the rules hold even if application code has a bug. Money is stored as integer santim to avoid rounding errors, and an hourly reconciliation job checks the records.
+
+<Todo>If you have one, add a concrete story for one of these challenges: a bug you hit, a design you changed, or something you learned the hard way.</Todo>
+
+## Results
+
+- **1,390+ automated tests**: 735 end-to-end and 656 unit tests, run against a real Postgres database.
+- **Load, chaos and backup-restore tests** on top of the automated suite.
+- **Sandbox only**: Birr Rail has never moved real money.
+
+<Todo>Add any real numbers from your load tests (for example throughput or latency). Only measured figures, no estimates.</Todo>
+
+## Screenshots
+
+<Screenshot
+  src="/images/projects/birr-rail/merchant-console.png"
+  alt="Birr Rail Merchant Console"
+  caption="Merchant Console"
+/>
+
+<Screenshot
+  src="/images/projects/birr-rail/api-docs.png"
+  alt="Birr Rail OpenAPI documentation"
+  caption="OpenAPI documentation"
+/>
+
+<Screenshot
+  src="/images/projects/birr-rail/tests.png"
+  alt="Birr Rail automated test run in a terminal"
+  caption="Automated test run"
+/>

@@ -232,6 +232,8 @@ export const projects: Project[] = [
     hasCaseStudy: true,
     badge: "sandbox only",
     context: "Personal project · never moves real money",
+    notice:
+      "Sandbox-only portfolio project. It never moves real money; live use would need provider approval and regulatory review.",
     links: [
       {
         kind: "github",
@@ -255,6 +257,8 @@ export const projects: Project[] = [
     hasCaseStudy: true,
     badge: "company work",
     context: "Super SGS Trading · Technical lead",
+    notice:
+      "Company work at Super SGS Trading. This page covers public, user-facing features and my role only.",
     links: [
       { kind: "live", label: "Beleqet Jobs", href: "https://beleqetjobs.com" },
       {
@@ -281,6 +285,8 @@ export const projects: Project[] = [
     hasCaseStudy: true,
     badge: "team project",
     context: "Meri Technologies · Full stack developer",
+    notice:
+      "Team project. I worked on these products as part of a team at Meri Technologies; this page covers public, user-facing features and my part in them.",
     links: [
       { kind: "live", label: "AbayMart", href: "https://abbaymart.com" },
       { kind: "live", label: "Abay Stock", href: "https://abbaystock.com" },
@@ -375,6 +381,8 @@ export const projects: Project[] = [
     featured: false,
     hasCaseStudy: true,
     badge: "learning project",
+    notice:
+      'Learning project, built while following a tutorial. See "My role" for what I added.',
     links: [
       {
         kind: "github",

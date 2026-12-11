@@ -1,0 +1,101 @@
+## Overview
+
+The Beleqet suite is a group of connected products at Super SGS Trading:
+
+- **[Beleqet Jobs](https://beleqetjobs.com)**: an Ethiopian marketplace for salaried jobs and freelance projects, with escrow-protected payments for freelance contracts.
+- **[Beleqet Bazar](https://beleqetbazar.com)**: a marketplace where vetted sellers offer products, vehicles, property, digital media, food delivery, lodging, event bookings and rentals, priced in birr.
+- **[Beleqet Pay](https://beleqetpay.com)**: a payments platform combining checkout, an API and a ledger for mobile money, bank and card payments. It is currently in test mode while live payment methods are approved one by one.
+- **Mobile apps and Telegram**: Expo (React Native) apps on Google Play, plus Telegram Bots and Mini Apps for job alerts, invite-and-earn referrals and challenges.
+
+<Todo>Confirm the exact stack for each product (Jobs, Bazar, Pay, mobile apps, Telegram), and which screenshots you are allowed to share.</Todo>
+
+## My role
+
+I joined Super SGS Trading in September 2026 as Full Stack Developer and Technical Lead.
+
+- As technical lead, I own the architecture, development, code reviews and deployment of the Beleqet product suite.
+- I lead development of Beleqet Jobs.
+- I built Beleqet Bazar and Beleqet Pay.
+- I shipped the Expo (React Native) apps on Google Play, and the Telegram Bots and Mini Apps.
+
+<Todo>Add the size of the team you lead or work with (only if you are comfortable sharing it).</Todo>
+
+## The problem
+
+<Todo>In 2 or 3 sentences: what problem does the Beleqet suite solve for its users? Keep it public and non-confidential.</Todo>
+
+## Architecture
+
+This is company work, so this page stays at the product level. Internal architecture, data models and security details are intentionally left out.
+
+<Diagram
+  title="products.txt"
+  label="Beleqet Jobs and Beleqet Bazar both connect to Beleqet Pay, the central payment rail, which connects to Chapa and Telebirr and is designed to extend to direct bank integrations."
+>{`
++---------------+     +---------------+
+| Beleqet Jobs  |     | Beleqet Bazar |
++-------+-------+     +-------+-------+
+        |                     |
+        +----------+----------+
+                   |
+                   v
+         +-------------------+
+         |    Beleqet Pay    |
+         |   payment rail    |
+         +----+---------+----+
+              |         |
+              v         v
+            Chapa    Telebirr
+
+  designed to extend to direct
+  bank integrations
+`}</Diagram>
+
+Beleqet Pay is the central payment rail: Beleqet Jobs and Beleqet Bazar connect to it, and it connects them to Chapa and Telebirr. It is designed to extend to direct bank integrations.
+
+## Key features
+
+- **Jobs**: salaried jobs and freelance projects in one marketplace, with escrow-protected payments for freelance contracts.
+- **Bazar**: vetted sellers offering products, vehicles, property, digital media, food delivery, lodging, event bookings and rentals, all priced in birr.
+- **Pay**: checkout, an API and a ledger for mobile money, bank and card payments.
+- **Telegram Bots and Mini Apps**: job alerts, invite-and-earn referrals and user challenges.
+- **Mobile apps**: Expo (React Native) apps published on Google Play.
+
+## Challenges & solutions
+
+<Todo>Describe 2 or 3 challenges you faced on the Beleqet suite, at a level that is safe to share publicly: no internal architecture, schemas or security details.</Todo>
+
+## Results
+
+- **Beleqet Jobs**: 7,000+ users and 12,000+ job listings.
+- **Mobile apps** shipped on Google Play.
+- **Beleqet Pay** is in test mode while live payment methods are approved one by one.
+
+<Todo>Add any other public numbers you can share (for example Bazar sellers or listings, or app installs). Only accurate, shareable figures.</Todo>
+
+## Screenshots
+
+<Screenshot
+  src="/images/projects/beleqet/jobs.png"
+  alt="Beleqet Jobs website"
+  caption="Beleqet Jobs"
+/>
+
+<Screenshot
+  src="/images/projects/beleqet/bazar.png"
+  alt="Beleqet Bazar website"
+  caption="Beleqet Bazar"
+/>
+
+<Screenshot
+  src="/images/projects/beleqet/pay.png"
+  alt="Beleqet Pay website"
+  caption="Beleqet Pay"
+/>
+
+<Screenshot
+  src="/images/projects/beleqet/mobile-app.png"
+  alt="Beleqet mobile app"
+  caption="Mobile app (Expo)"
+  device="mobile"
+/>

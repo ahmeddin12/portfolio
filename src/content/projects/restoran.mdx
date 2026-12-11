@@ -1,0 +1,68 @@
+## Overview
+
+Restoran is a restaurant web app. Customers browse the menu (breakfast, lunch and dinner), add items to a cart, check out with PayPal, and leave ratings and reviews. A separate admin panel is used to manage foods, orders and payments. It is [live here](https://myre.page.gd).
+
+<Todo>Who was Restoran built for: a real restaurant, a course, or a personal project?</Todo>
+
+## My role
+
+<Todo>Describe your role: did you build it on your own or in a team, and roughly when?</Todo>
+
+## The problem
+
+<Todo>In 2 or 3 sentences: what problem were you solving, or what did you want to practise?</Todo>
+
+## Architecture
+
+<Diagram
+  title="stack.txt"
+  label="Restoran's stack: Laravel 10 on PHP 8 for the customer site and admin panel, MySQL as the database, Bootstrap for the UI, PayPal for checkout, and GitHub Actions for CI/CD."
+>{`
+Restoran
+|-- Laravel 10 · PHP 8   customer site,
+|                        admin panel
+|-- MySQL                database
+|-- Bootstrap            UI
+|-- PayPal               checkout
+'-- GitHub Actions       CI/CD
+`}</Diagram>
+
+Restoran is built with Laravel 10 on PHP 8, with MySQL as the database and Bootstrap for the UI. Checkout goes through PayPal, and GitHub Actions handles CI/CD.
+
+<Todo>Confirm: is the admin panel part of the same Laravel app or a separate one? What does the GitHub Actions pipeline do (for example tests, and where it deploys to)?</Todo>
+
+## Key features
+
+- **Menu browsing** by breakfast, lunch and dinner.
+- **Cart and checkout** with PayPal.
+- **Ratings and reviews**.
+- **Admin panel** for foods, orders and payments.
+- **CI/CD** with GitHub Actions.
+
+## Challenges & solutions
+
+<Todo>Describe 2 or 3 real problems you solved while building Restoran.</Todo>
+
+## Results
+
+<Todo>Add any results you have (for example real users or orders, or what you learned). If there are none, this section can be removed.</Todo>
+
+## Screenshots
+
+<Screenshot
+  src="/images/projects/restoran/menu.png"
+  alt="Restoran menu page"
+  caption="Menu"
+/>
+
+<Screenshot
+  src="/images/projects/restoran/checkout.png"
+  alt="Restoran cart and checkout"
+  caption="Cart and checkout"
+/>
+
+<Screenshot
+  src="/images/projects/restoran/admin-panel.png"
+  alt="Restoran admin panel"
+  caption="Admin panel"
+/>
