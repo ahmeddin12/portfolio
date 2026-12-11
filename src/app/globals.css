@@ -16,6 +16,8 @@
   --accent-hover: #fbbf24;
   --accent-dim: rgba(245, 158, 11, 0.12);
   --success: #22c55e;
+  /* Form errors only (AA on bg and surface). */
+  --danger: #f87171;
 
   /* Terminal title-bar dots (decorative only) */
   --dot-red: #ff5f57;
@@ -40,6 +42,7 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-dim: var(--accent-dim);
   --color-success: var(--success);
+  --color-danger: var(--danger);
   --color-dot-red: var(--dot-red);
   --color-dot-amber: var(--dot-amber);
   --color-dot-green: var(--dot-green);

@@ -26,11 +26,19 @@ npm run dev                  # http://localhost:3000
 
 ## Environment variables
 
-| Name               | Required    | Purpose                                                                                                                         |
-| ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `SITE_URL`         | Recommended | Public URL, no trailing slash. Used for canonical URLs, Open Graph and the sitemap. Falls back to the Vercel production domain. |
-| `RESEND_API_KEY`   | For contact | API key from [resend.com](https://resend.com/api-keys)                                                                          |
-| `CONTACT_TO_EMAIL` | For contact | Inbox that receives contact form messages                                                                                       |
+| Name                 | Required    | Purpose                                                                                                                         |
+| -------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL`           | Recommended | Public URL, no trailing slash. Used for canonical URLs, Open Graph and the sitemap. Falls back to the Vercel production domain. |
+| `RESEND_API_KEY`     | For contact | API key from [resend.com](https://resend.com/api-keys)                                                                          |
+| `CONTACT_TO_EMAIL`   | For contact | Inbox that receives contact form messages                                                                                       |
+| `CONTACT_FROM_EMAIL` | Optional    | Sender address. Defaults to Resend's test sender `onboarding@resend.dev`                                                        |
+
+### Contact form notes
+
+- **Resend test sender**: until you verify a domain in Resend, mail can only be sent from `onboarding@resend.dev` and only **to the email address your Resend account uses**. Set `CONTACT_TO_EMAIL` to that address. After verifying a domain (Resend → Domains), set `CONTACT_FROM_EMAIL`, e.g. `Ahmed Mahmud <contact@yourdomain.com>`.
+- **Reply**: messages arrive with the visitor's email as Reply-To, so you can reply directly.
+- **Spam protection**: a hidden honeypot field (bots that fill it get a fake "sent") and a limit of 5 messages per IP per hour. The limit is in memory, so it is per server instance and resets on redeploy, which is fine for a portfolio.
+- **Missing keys**: if `RESEND_API_KEY` or `CONTACT_TO_EMAIL` is not set, the form shows "something went wrong, please email me directly" and logs the reason on the server.
 
 ## Project structure
 

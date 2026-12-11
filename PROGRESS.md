@@ -4,14 +4,15 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 
 ## Done
 
-| Phase | Commit    | What                                                                                                                                                                |
-| ----- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1     | `822ac3b` | Next.js 16 + TypeScript + Tailwind 4 setup, design tokens, fonts, sticky nav (active section, mobile menu), footer, all content in `src/content/data.ts`            |
-| 2     | `8c74b62` | Terminal window component, hero with typing effect, About (photo frame, `profile.yml` facts), Skills (flag-style tags)                                              |
-| fix   | `049a6e4` | Hero name visible ~360ms after first paint and counted for LCP; "VPS & server management" skill                                                                     |
-| 3     | `d9a4e52` | Experience as a `git log` timeline (4 roles, newest first); featured project cards + "More projects" grid                                                           |
-| 4     | `035e572` | MDX case studies at `/projects/[slug]` for birr-rail, beleqet, abay-suite, restoran, signalist, with visible `<Todo>` markers, screenshot placeholders and diagrams |
-| 4b    | (this)    | Case study answers applied; Signalist case study removed (card only); 13 `<Todo>` markers left                                                                      |
+| Phase | Commit    | What                                                                                                                                                                             |
+| ----- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | `822ac3b` | Next.js 16 + TypeScript + Tailwind 4 setup, design tokens, fonts, sticky nav (active section, mobile menu), footer, all content in `src/content/data.ts`                         |
+| 2     | `8c74b62` | Terminal window component, hero with typing effect, About (photo frame, `profile.yml` facts), Skills (flag-style tags)                                                           |
+| fix   | `049a6e4` | Hero name visible ~360ms after first paint and counted for LCP; "VPS & server management" skill                                                                                  |
+| 3     | `d9a4e52` | Experience as a `git log` timeline (4 roles, newest first); featured project cards + "More projects" grid                                                                        |
+| 4     | `035e572` | MDX case studies at `/projects/[slug]` for birr-rail, beleqet, abay-suite, restoran, signalist, with visible `<Todo>` markers, screenshot placeholders and diagrams              |
+| 4b    | `73f75f8` | Case study answers applied; Signalist case study removed (card only); 13 `<Todo>` markers left                                                                                   |
+| 5     | (this)    | Contact form: Server Action + Resend, shared zod validation (browser and server), honeypot, 5/hour/IP in-memory rate limit, terminal-style status line, works without JavaScript |
 
 ## Key decisions
 
@@ -21,6 +22,7 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 - **No project filter tabs** and no category field on projects.
 - **Hero typing is pure CSS** (`.typed`, `.reveal`, `.cursor` in `globals.css`). Output is hidden with `visibility`, not `opacity`, so Chrome counts the h1 for LCP. Reduced motion shows everything immediately.
 - **Case study header data** (title, summary, stack, links, badge, notice) comes from `data.ts`. The MDX holds only the body.
+- **Contact form**: `src/app/actions/contact.ts` (Server Action) uses `src/lib/validation.ts` (zod, shared with the browser), `src/lib/rate-limit.ts` and `src/lib/email.ts` (Resend). `--danger` (#f87171) was added to the palette for form errors only.
 - **Screenshots**: `<Screenshot>` checks `public/` at build time and shows a labelled placeholder until the file exists.
 - Commit after every phase.
 
@@ -36,7 +38,6 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 
 ## Left to do
 
-- **Phase 5, Contact**: form (name, email, message, honeypot), zod on client and server, Server Action sending through Resend, in-memory rate limit (5 per IP per hour), terminal-style loading/success/error states, direct links beside the form. Env: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`.
 - **Phase 6, Polish**: framer-motion fade-up per section (once, respecting reduced motion), responsive checks at 360/768/1280, accessibility pass, `sitemap.ts`, `robots.ts`, JSON-LD `Person`, Open Graph/Twitter metadata with a terminal-style OG image via `next/og`, custom `not-found` page (`bash: page: command not found`).
 - **Phase 7, Final check**: lint, typecheck, build, Lighthouse checklist (target 95+ on mobile), final README, list of everything still needed from Ahmed.
 
@@ -51,4 +52,4 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
   - abay-suite: `abaymart`, `abay-stock`, `andromeda-properties`
   - restoran: `menu`, `checkout`, `admin-panel`
 - [ ] Review of the project card summaries in `data.ts`
-- [ ] Resend API key (phase 5)
+- [ ] Resend API key in `.env.local` and in Vercel. Until a domain is verified in Resend, `CONTACT_TO_EMAIL` must be the address the Resend account uses (see README, "Contact form notes")
