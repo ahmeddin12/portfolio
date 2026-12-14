@@ -17,14 +17,15 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 | 7     | `96537ec` | Final checks: full axe-core report (0 violations), Lighthouse mobile runs, `zod/mini` and lazy framer-motion features to cut client JS, case-study layout-shift fix, Deploy to Vercel checklist |
 | 7b    | `2528b7e` | Final case-study answers: all `<Todo>` markers resolved; Birr Rail load-test story and results table (`<DataTable>`); Beleqet stack confirmed, no screenshots for now                           |
 | 8     | `d7cfbc9` | Final redesign: shell-prompt style removed, numbered section labels, new hero/About/Skills (icon chips)/Experience, "Selected work" with 9 projects, browser-framed covers, new social images   |
-| 9     | (latest)  | Only the Birr Rail case study kept (the other three repeated the home page; old URLs redirect to `/#work`); its three screenshot slots filled from Ahmed's sandbox screenshots                  |
+| 9     | `855e2c3` | Only the Birr Rail case study kept (the other three repeated the home page; old URLs redirect to `/#work`); its three screenshot slots filled from Ahmed's sandbox screenshots                  |
+| 10    | (latest)  | Restoran and Signalist hidden from Selected work (commented out in `data.ts`)                                                                                                                   |
 
 ## Key decisions
 
 - **Stack**: Next.js 16.5 (App Router, `cacheComponents` + `partialPrefetching` on), React 19, Tailwind 4 (tokens in `globals.css`), `@next/mdx`, lucide-react, framer-motion, zod, Resend. Approved extras: `@mdx-js/loader`, `@mdx-js/react`, `@types/mdx`, `prettier-plugin-tailwindcss`, `react-icons` (Simple Icons only, `react-icons/si`). Ask before adding anything else.
 - **Content rules**: only facts from the brief. Anything missing is a visible `<Todo>`. Company work (Beleqet, Abay) stays at product level: no internal architecture, schemas or security details. Abay is marked as a team project, Birr Rail as sandbox-only, Signalist as a learning project. Never mention team sizes.
-- **Signalist has no case study** (removed at Ahmed's request); it is a compact card (no screenshot) with the "learning project" badge.
-- **Selected work** (final redesign brief): 9 projects in a fixed order with Ahmed's exact text. No company names or role lines in the Work section (Experience and case studies cover that), no "closed testing" anywhere. Navora and School Management System were removed.
+- **Restoran and Signalist are hidden** (commented out in `projects` in `data.ts`, 2026-12-14). Uncomment them to show them again; Signalist uses the compact card layout and its "learning project" badge. Restoran's live site was fixed separately (invalid `.htaccess` in the Restoran repo).
+- **Selected work** (final redesign brief): projects in a fixed order (7 shown) with Ahmed's exact text. No company names or role lines in the Work section (Experience and case studies cover that), no "closed testing" anywhere. Navora and School Management System were removed.
 - **No project filter tabs** and no category field on projects.
 - **No terminal styling** except the contact form's window card (three dots). Sections use numbered labels from `navLinks` (`01 · About`). The hero is plain server-rendered text (no typing), with one blinking cursor after the headline.
 - **Only Birr Rail has a case study** (since 2026-12-14). The Beleqet, Abay Suite and Restoran case studies mostly repeated the home page, so they were removed; `/projects/{beleqet,abay-suite,restoran}` redirect (308) to `/#work` in `next.config.ts`. The Abay "team project" note lives on in the Experience bullet ("in a team").
@@ -79,7 +80,6 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 - [x] **Photo**: `public/images/ahmed.jpg` added (800×1000)
 - [x] **Card text**: replaced with the exact text from the final update
 - [x] **Approve the project covers** (captured from the public homepages; Birr Rail uses your own `cover.png`)
-- [ ] **Restoran cover**: https://myre.page.gd showed an "htaccess" error page to the capture browser. Check it in your browser; if it works, add `public/images/projects/restoran/cover.webp` (1440×900 at 2×), otherwise the card keeps its placeholder
 - [ ] **Resend**: an API key, and `CONTACT_TO_EMAIL` set to the email the Resend account uses (until a domain is verified)
 - [ ] **Vercel env vars**: `SITE_URL`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, then redeploy (see README, "Deploy to Vercel")
 - [ ] **After deploying**: the live-site checklist in the README, including PageSpeed Insights (mobile)

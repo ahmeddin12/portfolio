@@ -341,39 +341,40 @@ export const projects: Project[] = [
     platforms: ["web", "android"],
     links: [{ kind: "live", href: "https://beleqetpay.com" }],
   },
-  {
-    slug: "restoran",
-    name: "Restoran",
-    layout: "card",
-    description:
-      "A restaurant app where customers browse the menu, order, pay with PayPal and leave reviews, with an admin panel and automated deployment through GitHub Actions.",
-    stack: ["Laravel", "PHP", "MySQL"],
-    platforms: ["web"],
-    links: [
-      { kind: "live", href: "https://myre.page.gd" },
-      { kind: "github", href: "https://github.com/ahmeddin12/Restoran" },
-    ],
-  },
-  {
-    slug: "signalist",
-    name: "Signalist",
-    layout: "compact",
-    badge: "learning project",
-    description:
-      "A stock tracker with watchlists and price alerts, built as a learning project to practise Next.js and background workflows with Inngest.",
-    stack: ["Next.js", "TypeScript", "Inngest"],
-    platforms: ["web"],
-    links: [
-      {
-        kind: "live",
-        href: "https://signalist-stock-tracker-app-swart.vercel.app",
-      },
-      {
-        kind: "github",
-        href: "https://github.com/ahmeddin12/Signalist-stock_tracker_app",
-      },
-    ],
-  },
+  // Hidden for now. Uncomment to show them again.
+  // {
+  //   slug: "restoran",
+  //   name: "Restoran",
+  //   layout: "card",
+  //   description:
+  //     "A restaurant app where customers browse the menu, order, pay with PayPal and leave reviews, with an admin panel and automated deployment through GitHub Actions.",
+  //   stack: ["Laravel", "PHP", "MySQL"],
+  //   platforms: ["web"],
+  //   links: [
+  //     { kind: "live", href: "https://myre.page.gd" },
+  //     { kind: "github", href: "https://github.com/ahmeddin12/Restoran" },
+  //   ],
+  // },
+  // {
+  //   slug: "signalist",
+  //   name: "Signalist",
+  //   layout: "compact",
+  //   badge: "learning project",
+  //   description:
+  //     "A stock tracker with watchlists and price alerts, built as a learning project to practise Next.js and background workflows with Inngest.",
+  //   stack: ["Next.js", "TypeScript", "Inngest"],
+  //   platforms: ["web"],
+  //   links: [
+  //     {
+  //       kind: "live",
+  //       href: "https://signalist-stock-tracker-app-swart.vercel.app",
+  //     },
+  //     {
+  //       kind: "github",
+  //       href: "https://github.com/ahmeddin12/Signalist-stock_tracker_app",
+  //     },
+  //   ],
+  // },
 ];
 
 /* ------------------------------------------------------------------ */
