@@ -12,6 +12,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // These case studies were removed (they repeated the home page). Links
+  // that were already shared land on the Selected work section instead.
+  async redirects() {
+    return ["beleqet", "abay-suite", "restoran"].map((slug) => ({
+      source: `/projects/${slug}`,
+      destination: "/#work",
+      permanent: true,
+    }));
+  },
 };
 
 // Case studies are .mdx files in src/content/projects, imported by

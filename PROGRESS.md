@@ -16,16 +16,18 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 | 6     | `1a5d546` | Scroll reveals (framer-motion, once), custom 404, sitemap, robots, JSON-LD Person, Open Graph/Twitter metadata with generated terminal-style social images, accessibility and responsive pass   |
 | 7     | `96537ec` | Final checks: full axe-core report (0 violations), Lighthouse mobile runs, `zod/mini` and lazy framer-motion features to cut client JS, case-study layout-shift fix, Deploy to Vercel checklist |
 | 7b    | `2528b7e` | Final case-study answers: all `<Todo>` markers resolved; Birr Rail load-test story and results table (`<DataTable>`); Beleqet stack confirmed, no screenshots for now                           |
-| 8     | (latest)  | Final redesign: shell-prompt style removed, numbered section labels, new hero/About/Skills (icon chips)/Experience, "Selected work" with 9 projects, browser-framed covers, new social images   |
+| 8     | `d7cfbc9` | Final redesign: shell-prompt style removed, numbered section labels, new hero/About/Skills (icon chips)/Experience, "Selected work" with 9 projects, browser-framed covers, new social images   |
+| 9     | (latest)  | Only the Birr Rail case study kept (the other three repeated the home page; old URLs redirect to `/#work`); its three screenshot slots filled from Ahmed's sandbox screenshots                  |
 
 ## Key decisions
 
 - **Stack**: Next.js 16.5 (App Router, `cacheComponents` + `partialPrefetching` on), React 19, Tailwind 4 (tokens in `globals.css`), `@next/mdx`, lucide-react, framer-motion, zod, Resend. Approved extras: `@mdx-js/loader`, `@mdx-js/react`, `@types/mdx`, `prettier-plugin-tailwindcss`, `react-icons` (Simple Icons only, `react-icons/si`). Ask before adding anything else.
 - **Content rules**: only facts from the brief. Anything missing is a visible `<Todo>`. Company work (Beleqet, Abay) stays at product level: no internal architecture, schemas or security details. Abay is marked as a team project, Birr Rail as sandbox-only, Signalist as a learning project. Never mention team sizes.
 - **Signalist has no case study** (removed at Ahmed's request); it is a compact card (no screenshot) with the "learning project" badge.
-- **Selected work** (final redesign brief): 9 projects in a fixed order with Ahmed's exact text. No company names or role lines in the Work section (Experience and case studies cover that), no "closed testing" anywhere. Navora and School Management System were removed. Several projects share a case study (`caseStudy: "abay-suite"` etc.).
+- **Selected work** (final redesign brief): 9 projects in a fixed order with Ahmed's exact text. No company names or role lines in the Work section (Experience and case studies cover that), no "closed testing" anywhere. Navora and School Management System were removed.
 - **No project filter tabs** and no category field on projects.
 - **No terminal styling** except the contact form's window card (three dots). Sections use numbered labels from `navLinks` (`01 · About`). The hero is plain server-rendered text (no typing), with one blinking cursor after the headline.
+- **Only Birr Rail has a case study** (since 2026-12-14). The Beleqet, Abay Suite and Restoran case studies mostly repeated the home page, so they were removed; `/projects/{beleqet,abay-suite,restoran}` redirect (308) to `/#work` in `next.config.ts`. The Abay "team project" note lives on in the Experience bullet ("in a team").
 - **Case study header data** (title, summary, stack, links, badge, notice) comes from `caseStudies` in `data.ts`. The MDX holds only the body.
 - **Contact form**: `src/app/actions/contact.ts` (Server Action) uses `src/lib/validation.ts` (zod, shared with the browser), `src/lib/rate-limit.ts` and `src/lib/email.ts` (Resend). `--danger` (#f87171) was added to the palette for form errors only.
 - **Screenshots**: `<Screenshot>` checks `public/` at build time and shows a labelled placeholder until the file exists. Project covers (`cover.*`, optional `mobile.*`) work the same way: a styled placeholder until the file exists, never a broken image.
@@ -86,11 +88,7 @@ Build plan: 7 phases from the original brief. After each phase: `npm run lint`, 
 
 - [ ] **Phone screenshots** for the covers: `public/images/projects/<slug>/mobile.webp` (portrait, about 9:19) for abaymart, beleqet-jobs, birr-rail, beleqet-bazar, andromeda, abay-stock, beleqet-pay, restoran. Each appears in a phone frame over its cover.
 
-- [ ] **Beleqet screenshots**: none for now. To add later, put a `## Screenshots` section back in `beleqet.mdx`.
-- [ ] **Screenshots** in `public/images/projects/<slug>/` (PNG, JPG or WebP; desktop 1600×1000, phone 1080×2340):
-  - birr-rail: `merchant-console`, `api-docs`, `tests`
-  - abay-suite: `abaymart`, `abay-stock`, `andromeda-properties`
-  - restoran: `menu`, `checkout`, `admin-panel`
+- [x] **Birr Rail case-study screenshots**: `merchant-console`, `api-docs` and `duplicate-webhooks` (the demo shop receiving one `payment.succeeded` for three provider webhooks; there was no test-run screenshot for the old `tests` slot)
 - [ ] **Custom domain**: add in Vercel, update `SITE_URL`, redeploy; verify it in Resend and set `CONTACT_FROM_EMAIL`
 - [ ] **Google Search Console**: add the site and submit `/sitemap.xml`
 - [ ] Optional: true 404 status for unknown `/projects/<slug>` URLs (Proxy check)

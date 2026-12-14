@@ -262,7 +262,6 @@ export const projects: Project[] = [
     stack: ["Next.js", "NestJS", "Turborepo"],
     platforms: ["web", "android", "ios"],
     links: [{ kind: "live", href: "https://abbaymart.com" }],
-    caseStudy: "abay-suite",
   },
   {
     slug: "beleqet-jobs",
@@ -278,7 +277,6 @@ export const projects: Project[] = [
     stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma"],
     platforms: ["web", "android", "telegram"],
     links: [{ kind: "live", href: "https://beleqetjobs.com" }],
-    caseStudy: "beleqet",
   },
   {
     slug: "birr-rail",
@@ -312,7 +310,6 @@ export const projects: Project[] = [
     stack: ["Next.js", "NestJS", "PostgreSQL"],
     platforms: ["web", "android"],
     links: [{ kind: "live", href: "https://beleqetbazar.com" }],
-    caseStudy: "beleqet",
   },
   {
     slug: "andromeda",
@@ -323,7 +320,6 @@ export const projects: Project[] = [
     stack: ["Next.js", "NestJS", "Turborepo"],
     platforms: ["web"],
     links: [{ kind: "live", href: "https://andromedapropertiesplc.com" }],
-    caseStudy: "abay-suite",
   },
   {
     slug: "abay-stock",
@@ -334,7 +330,6 @@ export const projects: Project[] = [
     stack: ["Next.js", "NestJS", "Turborepo"],
     platforms: ["web"],
     links: [{ kind: "live", href: "https://abbaystock.com" }],
-    caseStudy: "abay-suite",
   },
   {
     slug: "beleqet-pay",
@@ -345,7 +340,6 @@ export const projects: Project[] = [
     stack: ["Next.js", "NestJS", "PostgreSQL"],
     platforms: ["web", "android"],
     links: [{ kind: "live", href: "https://beleqetpay.com" }],
-    caseStudy: "beleqet",
   },
   {
     slug: "restoran",
@@ -359,7 +353,6 @@ export const projects: Project[] = [
       { kind: "live", href: "https://myre.page.gd" },
       { kind: "github", href: "https://github.com/ahmeddin12/Restoran" },
     ],
-    caseStudy: "restoran",
   },
   {
     slug: "signalist",
@@ -389,53 +382,6 @@ export const projects: Project[] = [
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "abay-suite",
-    name: "Abay Suite",
-    summary:
-      "Multi-tenant SaaS and e-commerce products built in a team at Meri Technologies, in a Turborepo monorepo with Next.js and NestJS.",
-    stack: ["Next.js", "NestJS", "Turborepo"],
-    badge: "team project",
-    context: "Meri Technologies · Full stack developer",
-    notice:
-      "Team project. I worked on these products as part of a team at Meri Technologies; this page covers public, user-facing features and my part in them.",
-    links: [
-      { kind: "live", label: "AbayMart", href: "https://abbaymart.com" },
-      { kind: "live", label: "Abay Stock", href: "https://abbaystock.com" },
-      {
-        kind: "live",
-        label: "Andromeda Properties",
-        href: "https://andromedapropertiesplc.com",
-      },
-    ],
-  },
-  {
-    slug: "beleqet",
-    name: "Beleqet Suite",
-    summary:
-      "The Beleqet product suite: a jobs platform, an e-commerce marketplace, a payment rail and mobile apps, which I lead as technical lead.",
-    stack: [
-      "Next.js",
-      "NestJS",
-      "PostgreSQL",
-      "Prisma",
-      "Expo",
-      "Telegram Bot API",
-    ],
-    badge: "company work",
-    context: "Super SGS Trading · Technical lead",
-    notice:
-      "Company work at Super SGS Trading. This page covers public, user-facing features and my role only.",
-    links: [
-      { kind: "live", label: "Beleqet Jobs", href: "https://beleqetjobs.com" },
-      {
-        kind: "live",
-        label: "Beleqet Bazar",
-        href: "https://beleqetbazar.com",
-      },
-      { kind: "live", label: "Beleqet Pay", href: "https://beleqetpay.com" },
-    ],
-  },
-  {
     slug: "birr-rail",
     name: "Birr Rail",
     summary:
@@ -450,21 +396,6 @@ export const caseStudies: CaseStudy[] = [
         kind: "github",
         label: "GitHub",
         href: "https://github.com/ahmeddin12/birr-rail",
-      },
-    ],
-  },
-  {
-    slug: "restoran",
-    name: "Restoran",
-    summary:
-      "Restaurant web app with menu browsing, cart, PayPal checkout, ratings and reviews, plus a separate admin panel for foods, orders and payments.",
-    stack: ["Laravel 10", "PHP 8", "MySQL", "Bootstrap", "GitHub Actions"],
-    links: [
-      { kind: "live", label: "Live site", href: "https://myre.page.gd" },
-      {
-        kind: "github",
-        label: "GitHub",
-        href: "https://github.com/ahmeddin12/Restoran",
       },
     ],
   },
